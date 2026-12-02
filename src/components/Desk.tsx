@@ -3,11 +3,11 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { ClayTable } from "./ClayTable";
 
 import chalkboard from "../../public/desk/chalkboard.webp";
 import bulb from "../../public/desk/bulb.webp";
 import sam from "../../public/desk/sam.webp";
-import desk from "../../public/desk/desk.webp";
 import mic from "../../public/desk/mic.webp";
 import blueprint from "../../public/desk/blueprint.webp";
 import books from "../../public/desk/books.webp";
@@ -15,31 +15,30 @@ import lamp from "../../public/desk/lamp.webp";
 import laptop from "../../public/desk/laptop.webp";
 import jar from "../../public/desk/jar.webp";
 
-// Sam's desk — v5: a kit of separate clay pieces (Gemini renders, cut out with rembg)
-// placed on the page's own paper. Positions are in a 840×700 stage, turned into %.
-const SW = 840;
-const SH = 700;
+// Sam's desk — v6: clay pieces (Gemini renders, cut out with rembg) around an SVG clay table.
+// Layout follows the approved full-scene render, in its own 2576 × 1720 space.
+// Each piece: x (left), bottom (where it stands), w (width); height comes from the image.
+const SW = 2576;
+const SH = 1720;
 
 type Piece = {
-  id: string; src: StaticImageData; x: number; y: number; w: number; z: number;
-  depth: number; // parallax strength: wall < desk < things in front
-  href?: string; label?: string; delay: number; className?: string;
+  id: string; src: StaticImageData; x: number; bottom: number; w: number; z: number;
+  depth: number; href: string; label: string; delay: number; className?: string;
 };
 
+// Size order on the desk: laptop > books > lamp > jar (Samuel's rule), mic in between.
 const pieces: Piece[] = [
-  { id: "chalkboard", src: chalkboard, x: 38, y: 22, w: 236, z: 1, depth: 4, href: "/teaching", label: "Teaching", delay: 0.15 },
-  { id: "sam", src: sam, x: 263, y: 50, w: 314, z: 3, depth: 8, href: "/about", label: "About Sam", delay: 0.05, className: "desk-sam" },
-  { id: "desk", src: desk, x: 44, y: 346, w: 752, z: 5, depth: 10, delay: 0, className: "desk-fade" },
-  { id: "mic", src: mic, x: 176, y: 238, w: 62, z: 6, depth: 12, href: "/content", label: "Content", delay: 0.35 },
-  { id: "blueprint", src: blueprint, x: 52, y: 302, w: 186, z: 7, depth: 13, href: "/engineering", label: "Engineering", delay: 0.3 },
-  { id: "books", src: books, x: 212, y: 300, w: 120, z: 7, depth: 13, href: "/history", label: "Church History", delay: 0.4 },
-  { id: "lamp", src: lamp, x: 540, y: 200, w: 104, z: 8, depth: 14, href: "/siraj", label: "Siraj", delay: 0.45 },
-  { id: "laptop", src: laptop, x: 628, y: 270, w: 150, z: 7, depth: 13, href: "/apps", label: "Apps", delay: 0.5 },
-  { id: "jar", src: jar, x: 740, y: 304, w: 58, z: 8, depth: 14, href: "/finance", label: "Finance", delay: 0.55 },
+  { id: "chalkboard", src: chalkboard, x: 560, bottom: 650, w: 480, z: 1, depth: 4, href: "/teaching", label: "Teaching", delay: 0.15 },
+  { id: "sam", src: sam, x: 840, bottom: 2080, w: 900, z: 3, depth: 8, href: "/about", label: "About Sam", delay: 0.05, className: "desk-sam" },
+  { id: "mic", src: mic, x: 700, bottom: 1192, w: 157, z: 6, depth: 12, href: "/content", label: "Content", delay: 0.35 },
+  { id: "blueprint", src: blueprint, x: 200, bottom: 1300, w: 600, z: 7, depth: 13, href: "/engineering", label: "Engineering", delay: 0.3 },
+  { id: "books", src: books, x: 860, bottom: 1292, w: 330, z: 7, depth: 13, href: "/history", label: "Church History", delay: 0.4 },
+  { id: "laptop", src: laptop, x: 1610, bottom: 1258, w: 620, z: 6, depth: 13, href: "/apps", label: "Apps", delay: 0.5 },
+  { id: "lamp", src: lamp, x: 1345, bottom: 1282, w: 230, z: 8, depth: 14, href: "/siraj", label: "Siraj", delay: 0.45 },
+  { id: "jar", src: jar, x: 2150, bottom: 1284, w: 156, z: 8, depth: 14, href: "/finance", label: "Finance", delay: 0.55 },
 ];
 
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
-const box = (x: number, y: number, w: number) => ({ left: pct(x, SW), top: pct(y, SH), width: pct(w, SW) });
 
 function Label({ text }: { text: string }) {
   return (
@@ -70,36 +69,47 @@ export function Desk() {
       ref={stage}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="desk-stage relative w-full"
+      className="desk-stage desk-stage-fade relative w-full overflow-hidden"
       style={{ aspectRatio: `${SW} / ${SH}` }}
       role="group"
       aria-label="Sam's desk — each object opens a section"
     >
       {/* Ideas: the hanging bulb sways from its cord */}
-      <Link href="/ideas" aria-label="Ideas" className="desk-piece desk-bulb absolute" style={{ ...box(702, 0, 42), height: pct(200, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}>
-        <span className="desk-glow absolute left-1/2 top-[66%] aspect-square w-[330%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-        <span className="absolute left-1/2 top-0 h-[74%] w-[1.5px] -translate-x-1/2 bg-[#2B3440]" />
+      <Link
+        href="/ideas"
+        aria-label="Ideas"
+        className="desk-piece desk-bulb absolute"
+        style={{ left: pct(1775, SW), top: 0, width: pct(100, SW), height: pct(624, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}
+      >
+        <span className="desk-glow absolute left-1/2 top-[85%] aspect-square w-[420%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+        <span className="absolute left-1/2 top-0 h-[72%] w-[3px] -translate-x-1/2 bg-[#2B3440]" />
         <span className="desk-lift absolute bottom-0 left-0 w-full">
           <Label text="Ideas" />
           <Image src={bulb} alt="" sizes="60px" className="block h-auto w-full" priority />
         </span>
       </Link>
 
-      {/* the lamp's warm light on the desk and wall */}
-      <span className="desk-glow desk-glow-lamp absolute aspect-square rounded-full" style={{ ...box(470, 150, 250), zIndex: 9 }} />
+      {/* the table sits in front of Sam, behind the things on it */}
+      <div className="desk-piece absolute inset-0" style={{ zIndex: 5, ["--d" as string]: 10, ["--delay" as string]: "0s" }}>
+        <ClayTable />
+      </div>
+
+      {/* the lamp's warm light */}
+      <span className="desk-glow desk-glow-lamp absolute aspect-square rounded-full" style={{ left: pct(1150, SW), top: pct(700, SH), width: pct(620, SW), zIndex: 9 }} />
 
       {pieces.map((p) => {
-        const style = { ...box(p.x, p.y, p.w), zIndex: p.z, ["--d" as string]: p.depth, ["--delay" as string]: `${p.delay}s` };
-        const img = <Image src={p.src} alt={p.href ? "" : "Sam's wooden desk"} sizes={`${Math.round(p.w * 1.2)}px`} priority className="block h-auto w-full" />;
-        return p.href ? (
+        const h = (p.w * p.src.height) / p.src.width;
+        const style = {
+          left: pct(p.x, SW), top: pct(p.bottom - h, SH), width: pct(p.w, SW), zIndex: p.z,
+          ["--d" as string]: p.depth, ["--delay" as string]: `${p.delay}s`,
+        };
+        return (
           <Link key={p.id} href={p.href} aria-label={p.label} className={`desk-piece absolute ${p.className ?? ""}`} style={style}>
             <span className="desk-lift relative block">
-              <Label text={p.label!} />
-              {img}
+              <Label text={p.label} />
+              <Image src={p.src} alt="" sizes={`${Math.round(p.w * 0.45)}px`} priority className="block h-auto w-full" />
             </span>
           </Link>
-        ) : (
-          <div key={p.id} className={`desk-piece absolute ${p.className ?? ""}`} style={style}>{img}</div>
         );
       })}
     </div>

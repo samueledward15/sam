@@ -50,6 +50,10 @@ body {
 
 /* The clay desk kit: parallax by depth, entrance, lift + label on hover */
 .desk-stage { --px: 0; --py: 0; }
+.desk-stage-fade {
+  -webkit-mask-image: linear-gradient(#000 84%, transparent 99%);
+  mask-image: linear-gradient(#000 84%, transparent 99%);
+}
 .desk-piece {
   transform: translate3d(calc(var(--px) * var(--d) * -0.6px), calc(var(--py) * var(--d) * -0.4px), 0);
   transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
@@ -72,11 +76,11 @@ a.desk-piece:focus-visible .desk-lift { outline: 3px solid var(--color-lamp); ou
 a.desk-piece:hover .desk-label,
 a.desk-piece:focus-visible .desk-label { opacity: 1; }
 
-.desk-fade {
+.desk-fade-unused {
   -webkit-mask-image: linear-gradient(#000 35%, transparent 88%);
   mask-image: linear-gradient(#000 35%, transparent 88%);
 }
-.desk-sam img { clip-path: inset(0 0 35% 0); }
+.desk-sam .desk-label { bottom: auto; top: 0; }
 .desk-glow {
   pointer-events: none;
   background: radial-gradient(circle, rgb(255 226 150 / .7), rgb(242 182 74 / .15) 45%, transparent 70%);
