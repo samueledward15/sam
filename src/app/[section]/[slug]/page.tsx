@@ -5,6 +5,11 @@ import { sections, getSection } from "@/content/sections";
 import { getItems, getItem, formatDate } from "@/lib/content";
 import { SectionShell } from "@/components/SectionShell";
 import { mdxComponents, YouTube } from "@/components/mdx";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ZYoutubianPage } from "@/components/brands/ZYoutubian";
+
+const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage };
 
 export function generateStaticParams() {
   return sections.flatMap((s) => getItems(s.slug).map((i) => ({ section: s.slug, slug: i.slug })));
@@ -22,6 +27,17 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
   const s = getSection(section);
   const item = s && getItem(section, slug);
   if (!s || !item) notFound();
+
+  const Brand = item.layout ? BRAND_LAYOUTS[item.layout] : undefined;
+  if (Brand) {
+    return (
+      <>
+        <Header />
+        <main>{await Brand()}</main>
+        <Footer />
+      </>
+    );
+  }
 
   const specs = [
     ["Type", item.kind],

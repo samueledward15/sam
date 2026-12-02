@@ -11,7 +11,7 @@ export function ItemCard({ item, tint }: { item: Item; tint: string }) {
     >
       {thumb ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={thumb} alt="" className="aspect-video w-full border-b-[1.5px] border-ink object-cover" loading="lazy" />
+        <img src={thumb} alt="" className={`aspect-video w-full border-b-[1.5px] border-ink ${item.coverBg ? "object-contain p-4" : "object-cover"}`} style={item.coverBg ? { background: item.coverBg } : undefined} loading="lazy" />
       ) : (
         <span className="block aspect-video w-full border-b-[1.5px] border-ink" style={{ background: tint }} />
       )}
@@ -19,7 +19,7 @@ export function ItemCard({ item, tint }: { item: Item; tint: string }) {
         <span className="font-mono text-[12px] font-semibold tracking-[1px] text-denim">
           {[item.kind, formatDate(item.date)].filter(Boolean).join(" · ").toUpperCase()}
         </span>
-        <span className="font-display text-[22px] font-extrabold leading-tight" lang={item.lang} dir={item.lang === "ar" ? "rtl" : undefined}>{item.title}</span>
+        <span className="font-display text-[22px] font-extrabold leading-tight">{item.title}</span>
         <span className="text-[15px] leading-snug text-ink-soft">{item.summary}</span>
       </span>
     </Link>

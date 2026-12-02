@@ -125,3 +125,20 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 .prose-sam a { color: var(--color-denim); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose-sam strong { color: var(--color-ink); }
 .prose-sam blockquote { border-inline-start: 4px solid var(--color-lamp); padding-inline-start: 1em; color: var(--color-ink); font-weight: 500; }
+
+/* Z-Youtubian brand page (its own design system) */
+.zy .zy-display { font-family: var(--zy-display), system-ui, sans-serif; }
+.zy .zy-body { font-family: var(--zy-body), system-ui, sans-serif; }
+.zy .zy-punch { font-family: var(--zy-punch), system-ui, sans-serif; font-weight: 400; }
+.zy-plaid {
+  background-color: #B67D52;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(90 56 41 / .55) 0 4px, transparent 4px 48px),
+    repeating-linear-gradient(90deg, rgb(90 56 41 / .55) 0 4px, transparent 4px 48px);
+}
+.zy-plaid-quiet {
+  background-color: #F6E7D3;
+  background-image:
+    repeating-linear-gradient(0deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px),
+    repeating-linear-gradient(90deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px);
+}

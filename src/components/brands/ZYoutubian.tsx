@@ -1,0 +1,142 @@
+import Link from "next/link";
+import { Baloo_Bhaijaan_2, Lalezar, Readex_Pro } from "next/font/google";
+import { latestVideos, type Video } from "@/lib/youtube";
+
+// Z-Youtubian (اليوتيوبي) — drawn in the channel's own design system:
+// Z Red, case-file cream, outline ink, plaid from the cap, one clue-gold highlight,
+// sticker style (thick outline, hard offset shadow), Arabic first.
+const display = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], weight: ["600", "800"], variable: "--zy-display" });
+const body = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "700"], variable: "--zy-body" });
+const punch = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "--zy-punch" });
+
+const CHANNEL = "https://www.youtube.com/@z-youtubian";
+const CHANNEL_ID = "UCnVt7X6c9jIvbGABnYbLgfA";
+
+// Used only if YouTube's feed can't be reached at build time.
+const FALLBACK: Video[] = [
+  { id: "dL92Txn-0mA", title: "كورس محو الامية المالية اونلاين - المحاضرة العاشرة | الاستثمار ٣", published: "2026-10-21" },
+  { id: "Xahc1VWkPIA", title: "كورس محو الامية المالية اونلاين - المحاضرة التاسعة | الاستثمار ٢", published: "2026-10-12" },
+  { id: "oHQGHtLecO8", title: "كورس محو الامية المالية اونلاين - المحاضرة الثامنة | الاستثمار ١", published: "2026-10-05" },
+];
+
+const FORMATS = [
+  { ar: "فيديو", en: "Video", line: "فيديو واحد يغيّر نظرتك لموضوع" },
+  { ar: "قناة في دقيقة", en: "Shorts", line: "ترشيحة واحدة في كل شورت" },
+  { ar: "بلايليست", en: "Playlists", line: "كورسات ببلاش مستخبية قدام عينك" },
+  { ar: "قنوات", en: "Channels", line: "أحسن ٥ قنوات في كل موضوع" },
+];
+
+const ar = (n: number) => n.toLocaleString("ar-EG");
+const date = (d: string) => new Date(d).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
+
+const outline = "#2E0E07";
+const sticker = `5px 5px 0 ${outline}`;
+
+export async function ZYoutubianPage() {
+  const videos = (await latestVideos(CHANNEL_ID, FALLBACK)).slice(0, 6);
+
+  return (
+    <div lang="ar" dir="rtl" className={`${display.variable} ${body.variable} ${punch.variable} zy`}>
+      {/* HERO: case-file card on the plaid */}
+      <section className="zy-plaid px-5 py-10 md:px-16 md:py-16">
+        <div className="mx-auto grid max-w-[1200px] items-center gap-8 rounded-[28px] border-[3px] bg-[#FFF6EC] p-6 md:grid-cols-[1fr_360px] md:p-12" style={{ borderColor: outline, boxShadow: `8px 8px 0 ${outline}` }}>
+          <div className="flex flex-col gap-5">
+            <p className="zy-body text-[15px] font-bold text-[#C20A0F]">قناة ترشيحات · Recommendation channel</p>
+            <h1 className="zy-punch text-[72px] leading-[1.05] text-[#E30E0E] md:text-[112px]" style={{ WebkitTextStroke: `3px ${outline}`, textShadow: `5px 5px 0 ${outline}` }}>اليوتيوبي</h1>
+            <p className="zy-display text-[30px] font-extrabold leading-tight text-[#2E0E07] md:text-[40px]">
+              يوتيوبي <span className="relative isolate inline-block">مش<span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-[#F5B731]" /></span> يوتيوبر.
+            </p>
+            <p className="zy-body max-w-[46ch] text-[18px] leading-relaxed text-[#5A3829]">
+              بقضّي ساعات على يوتيوب عشان أدوّرلك على أحسن الفيديوهات والشورتس والبلايليستات والقنوات اللي تستاهل وقتك.
+              كل أسبوع قضية جديدة: بندوّر، بنفحص، ونقولك ليه تتفرج.
+            </p>
+            <p dir="ltr" lang="en" className="zy-display text-left text-[17px] font-semibold text-[#5A3829] md:text-right">Youtubian, not YouTuber — I dig through YouTube so you don&apos;t have to.</p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href={`${CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#E30E0E] px-6 text-[18px] font-extrabold text-white transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
+                اشترك في القناة
+              </a>
+              <a href="https://forms.gle/tjXNGU5RRNHiiT1t6" target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07] transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
+                اطلب ترشيح
+              </a>
+            </div>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brands/z-youtubian/mascot-idle.svg" alt="اليوتيوبي: محقق أحمر بنظارة وقبعة كاروهات" className="mx-auto w-[240px] md:w-full" />
+        </div>
+      </section>
+
+      {/* WHAT WE RECOMMEND */}
+      <section className="bg-[#FFF6EC] px-5 py-14 md:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          <h2 className="zy-display mb-2 text-[34px] font-extrabold text-[#2E0E07]">بنرشّحلك إيه؟</h2>
+          <p className="zy-body mb-8 text-[17px] text-[#5A3829]">كل ترشيحة قضية: لقيناها، فحصناها، وبنقولك ليه تستاهل.</p>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {FORMATS.map((f, i) => (
+              <li key={f.en} className="rounded-[18px] border-[3px] bg-white p-5" style={{ borderColor: outline, boxShadow: sticker }}>
+                <span className="zy-body inline-block rounded-full bg-[#B67D52] px-3 py-1 text-[13px] font-bold text-[#2E0E07]">قضية {ar(i + 1)}</span>
+                <p className="zy-display mt-3 text-[24px] font-extrabold text-[#E30E0E]">{f.ar}</p>
+                <p className="zy-body mt-1 text-[16px] text-[#2E0E07]">{f.line}</p>
+                <p dir="ltr" lang="en" className="zy-body mt-3 text-right text-[13px] font-medium text-[#5A3829]">{f.en}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* LATEST CASES — straight from the channel */}
+      <section className="zy-plaid-quiet px-5 py-14 md:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 className="zy-display text-[34px] font-extrabold text-[#2E0E07]">آخر الحلقات</h2>
+              <p className="zy-body text-[16px] text-[#5A3829]">بتتحدّث لوحدها من القناة</p>
+            </div>
+            <a href={`${CHANNEL}/videos`} target="_blank" rel="noopener noreferrer" className="zy-display text-[18px] font-extrabold text-[#C20A0F] underline underline-offset-4">كل الحلقات ←</a>
+          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {videos.map((v, i) => (
+              <li key={v.id}>
+                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-[18px] border-[3px] bg-white transition-transform hover:-translate-y-1" style={{ borderColor: outline, boxShadow: sticker }}>
+                  <span className="relative block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" className="aspect-video w-full border-b-[3px] object-cover" style={{ borderColor: outline }} />
+                    {i === 0 && <span className="zy-display absolute right-3 top-3 rotate-[-6deg] rounded-md border-[3px] bg-[#F5B731] px-2 py-0.5 text-[15px] font-extrabold text-[#2E0E07]" style={{ borderColor: outline }}>الجديدة</span>}
+                  </span>
+                  <span className="block p-4">
+                    <span className="zy-body block text-[16px] font-bold leading-snug text-[#2E0E07]">{v.title}</span>
+                    <span className="zy-body mt-2 block text-[13px] text-[#5A3829]">{date(v.published)}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* FIND US */}
+      <section className="bg-[#E30E0E] px-5 py-14 md:px-16">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6">
+          <div>
+            <h2 className="zy-display text-[34px] font-extrabold text-white">لاقيني في كل حتة</h2>
+            <p dir="ltr" lang="en" className="zy-body text-right text-[16px] text-white/90">@z-youtubian</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {[
+              { label: "يوتيوب", url: CHANNEL },
+              { label: "اطلب ترشيح", url: "https://forms.gle/tjXNGU5RRNHiiT1t6" },
+              { label: "للتعاون", url: "mailto:zyoutubian@gmail.com" },
+            ].map((l) => (
+              <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07]" style={{ borderColor: outline, boxShadow: sticker }}>
+                {l.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <p className="zy-body bg-[#FFF6EC] px-5 py-6 text-center text-[14px] text-[#5A3829]">
+        من شغل <Link href="/content" className="font-bold text-[#C20A0F] underline">Sam</Link> — قسم المحتوى
+      </p>
+    </div>
+  );
+}

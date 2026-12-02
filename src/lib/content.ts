@@ -16,6 +16,8 @@ export type Item = {
   tags?: string[];
   youtube?: string; // a YouTube video id to embed at the top
   cover?: string; // path under /public
+  coverBg?: string; // fill behind a cover that should not be cropped (logos, mascots)
+  layout?: string; // a custom brand page, e.g. "z-youtubian"
   links?: { label: string; url: string }[];
   featured?: boolean;
   lang?: "en" | "ar";
