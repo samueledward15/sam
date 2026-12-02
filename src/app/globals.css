@@ -48,15 +48,25 @@ body {
   border-radius: 6px;
 }
 
-/* Desk hotspots: a warm ring + label on hover / focus */
-.hotspot {
-  transition: box-shadow 200ms ease, background-color 200ms ease;
+/* The vector desk: each object lifts, casts a shadow and shows its label */
+.desk-wrap svg { display: block; width: 100%; height: 100%; }
+.desk-obj { cursor: pointer; outline: none; }
+.desk-obj-art {
+  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms ease;
 }
-.hotspot:hover,
-.hotspot:focus-visible {
-  box-shadow: 0 0 0 3px rgb(232 150 46 / 0.9), 0 0 28px 6px rgb(242 182 74 / 0.35);
-  background-color: rgb(255 214 122 / 0.08);
-  outline: none;
+.desk-obj:hover .desk-obj-art,
+.desk-obj:focus-visible .desk-obj-art {
+  transform: translateY(-7px);
+  filter: drop-shadow(0 8px 6px rgb(30 42 59 / 0.22));
+}
+.desk-label { opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
+.desk-obj:hover .desk-label,
+.desk-obj:focus-visible .desk-label { opacity: 1; }
+.desk-glow { pointer-events: none; mix-blend-mode: screen; }
+
+@media (prefers-reduced-motion: reduce) {
+  .desk-obj-art { transition: none; }
+  .desk-obj:hover .desk-obj-art, .desk-obj:focus-visible .desk-obj-art { transform: none; }
 }
 
 /* Living light: Siraj flame and the idea bulb */
