@@ -90,7 +90,7 @@ export function Desk() {
       </Link>
 
       {/* the table sits in front of Sam, behind the things on it */}
-      <div className="desk-piece absolute inset-0" style={{ zIndex: 5, ["--d" as string]: 10, ["--delay" as string]: "0s" }}>
+      <div className="desk-piece pointer-events-none absolute inset-0" style={{ zIndex: 5, ["--d" as string]: 10, ["--delay" as string]: "0s" }}>
         <ClayTable />
       </div>
 
