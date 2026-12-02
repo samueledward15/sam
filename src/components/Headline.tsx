@@ -11,7 +11,7 @@ export function Headline() {
   const reduce = useReducedMotion();
 
   return (
-    <h1 className="font-display text-[52px] font-extrabold leading-[0.98] tracking-[-2px] md:text-[84px] md:tracking-[-3px]">
+    <h1 className="font-display text-[52px] font-extrabold leading-[0.98] tracking-[-2px] md:text-[72px] md:tracking-[-2.5px] xl:text-[84px] xl:tracking-[-3px]">
       I make{" "}
       <span className="relative inline-block text-[#8A93A0]">
         hard

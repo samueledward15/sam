@@ -48,29 +48,15 @@ body {
   border-radius: 6px;
 }
 
-/* Desk objects lift on hover / focus */
-.desk-object {
-  transition: transform 220ms cubic-bezier(.2, .8, .2, 1);
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  cursor: pointer;
+/* Desk hotspots: a warm ring + label on hover / focus */
+.hotspot {
+  transition: box-shadow 200ms ease, background-color 200ms ease;
 }
-.desk-object:hover,
-.desk-object:focus-visible {
-  transform: translateY(-6px) scale(1.04);
-}
-.desk-object .desk-label {
-  opacity: 0;
-  transition: opacity 180ms ease;
-}
-.desk-object:hover .desk-label,
-.desk-object:focus-visible .desk-label {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .desk-object { transition: none; }
-  .desk-object:hover, .desk-object:focus-visible { transform: none; }
+.hotspot:hover,
+.hotspot:focus-visible {
+  box-shadow: 0 0 0 3px rgb(232 150 46 / 0.9), 0 0 28px 6px rgb(242 182 74 / 0.35);
+  background-color: rgb(255 214 122 / 0.08);
+  outline: none;
 }
 
 /* Living light: Siraj flame and the idea bulb */
