@@ -19,8 +19,8 @@ export function ItemCard({ item, tint }: { item: Item; tint: string }) {
         <span className="font-mono text-[12px] font-semibold tracking-[1px] text-denim">
           {[item.kind, formatDate(item.date)].filter(Boolean).join(" · ").toUpperCase()}
         </span>
-        <span className="font-display text-[22px] font-extrabold leading-tight">{item.title}</span>
-        <span className="text-[15px] leading-snug text-ink-soft">{item.summary}</span>
+        <span className="font-display text-[22px] font-extrabold leading-tight" lang={item.lang} dir={item.lang === "ar" ? "rtl" : undefined}>{item.title}</span>
+        <span className="text-[15px] leading-snug text-ink-soft" lang={item.lang} dir={item.lang === "ar" ? "rtl" : undefined}>{item.summary}</span>
       </span>
     </Link>
   );

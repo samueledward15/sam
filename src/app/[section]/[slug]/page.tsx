@@ -47,7 +47,7 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
   ].filter(([, v]) => v) as [string, string][];
 
   return (
-    <SectionShell part={s.part} title={item.title} kicker={s.title} tint={s.tint} back={{ href: `/${s.slug}`, label: `BACK TO ${s.title.toUpperCase()}` }}>
+    <SectionShell part={s.part} title={item.title} kicker={s.title} tint={s.tint} back={{ href: `/${s.slug}`, label: `BACK TO ${s.title.toUpperCase()}` }} lang={item.lang}>
       <div className="grid gap-10 lg:grid-cols-[1fr_300px]">
         <article lang={item.lang} dir={item.lang === "ar" ? "rtl" : undefined} className="prose-sam min-w-0">
           <p className="text-[20px] leading-relaxed text-ink-soft">{item.summary}</p>

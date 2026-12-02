@@ -25,4 +25,16 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
   );
 }
 
-export const mdxComponents = { YouTube, Figure };
+// A live page (deck, tool, calculator) shown inside the item, with a link to open it full screen.
+export function Embed({ src, title, ratio = "16 / 9" }: { src: string; title: string; ratio?: string }) {
+  return (
+    <div className="my-6">
+      <div className="overflow-hidden rounded-[22px] border-[1.5px] border-ink bg-white" style={{ aspectRatio: ratio }}>
+        <iframe src={src} title={title} loading="lazy" className="h-full w-full" />
+      </div>
+      <a href={src} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-mono text-[13px] font-semibold text-denim">OPEN FULL SCREEN ↗</a>
+    </div>
+  );
+}
+
+export const mdxComponents = { YouTube, Figure, Embed };

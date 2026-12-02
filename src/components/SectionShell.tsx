@@ -3,9 +3,9 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 // Blueprint "title block" frame shared by every inner page.
-export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, back = { href: "/#explore", label: "BACK TO THE DESK" }, children }: {
+export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, lang, back = { href: "/#explore", label: "BACK TO THE DESK" }, children }: {
   part: string; title: string; kicker: string; tint?: string; piece?: string;
-  back?: { href: string; label: string }; children: React.ReactNode;
+  back?: { href: string; label: string }; lang?: string; children: React.ReactNode;
 }) {
   return (
     <>
@@ -16,7 +16,7 @@ export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, bac
           <div className="flex items-end justify-between gap-6 p-8 md:p-12" style={{ background: tint }}>
             <div className="flex flex-col gap-3">
               <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">PART {part} — {kicker.toUpperCase()}</p>
-              <h1 className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
+              <h1 lang={lang} dir={lang === "ar" ? "rtl" : undefined} className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
             </div>
             {piece && (
               // eslint-disable-next-line @next/next/no-img-element

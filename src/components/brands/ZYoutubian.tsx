@@ -113,6 +113,27 @@ export async function ZYoutubianPage() {
         </div>
       </section>
 
+      {/* MADE FOR THE CHANNEL */}
+      <section className="bg-[#FFF6EC] px-5 py-14 md:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          <h2 className="zy-display mb-8 text-[34px] font-extrabold text-[#2E0E07]">اتعمل للقناة</h2>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {[
+              { t: "كورس محو الأمية المالية", d: "كورس كامل ببلاش، ونسخة Udemy جاية", href: "/finance/financial-literacy-course" },
+              { t: "حاسبة «ليه لازم تستثمر؟»", d: "شوف فلوسك هتبقى كام بعد سنين", href: "/finance/investment-calculator" },
+              { t: "دليل الهوية البصرية", d: "الألوان والخطوط والماسكوت والحركة", href: "https://claude.ai/artifact/AVW236Q6scmrcvWMbuyq6h" },
+            ].map((x) => (
+              <li key={x.t}>
+                <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full rounded-[18px] border-[3px] bg-white p-5 transition-transform hover:-translate-y-1" style={{ borderColor: outline, boxShadow: sticker }}>
+                  <span className="zy-display block text-[22px] font-extrabold text-[#E30E0E]">{x.t}</span>
+                  <span className="zy-body mt-1 block text-[16px] text-[#2E0E07]">{x.d}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* FIND US */}
       <section className="bg-[#E30E0E] px-5 py-14 md:px-16">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6">
