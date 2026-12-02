@@ -3,18 +3,25 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 // Blueprint "title block" frame shared by every inner page.
-export function SectionShell({ part, title, kicker, tint = "#DCE8F5", children }: {
-  part: string; title: string; kicker: string; tint?: string; children: React.ReactNode;
+export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, back = { href: "/#explore", label: "BACK TO THE DESK" }, children }: {
+  part: string; title: string; kicker: string; tint?: string; piece?: string;
+  back?: { href: string; label: string }; children: React.ReactNode;
 }) {
   return (
     <>
       <Header />
       <main className="px-5 pb-16 md:px-16">
-        <Link href="/#explore" className="font-mono text-[13px] font-semibold text-denim hover:text-ink">← BACK TO THE DESK</Link>
+        <Link href={back.href} className="font-mono text-[13px] font-semibold text-denim hover:text-ink">← {back.label}</Link>
         <div className="mt-6 overflow-hidden rounded-[30px] border-[1.5px] border-ink bg-white">
-          <div className="flex flex-col gap-3 p-8 md:p-12" style={{ background: tint }}>
-            <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">PART {part} — {kicker.toUpperCase()}</p>
-            <h1 className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
+          <div className="flex items-end justify-between gap-6 p-8 md:p-12" style={{ background: tint }}>
+            <div className="flex flex-col gap-3">
+              <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">PART {part} — {kicker.toUpperCase()}</p>
+              <h1 className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
+            </div>
+            {piece && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={piece} alt="" className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]" />
+            )}
           </div>
           <div className="p-8 md:p-12">{children}</div>
           <div className="grid grid-cols-3 border-t-[1.5px] border-ink font-mono text-[12px] font-semibold">

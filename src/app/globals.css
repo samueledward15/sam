@@ -114,3 +114,14 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .flame-flicker, .glow-pulse { animation: none; }
 }
+
+/* Long-form text inside content pages */
+.prose-sam { font-size: 17px; line-height: 1.75; color: var(--color-ink-soft); }
+.prose-sam h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1.15; color: var(--color-ink); margin: 2.2em 0 .6em; letter-spacing: -.5px; }
+.prose-sam h3 { font-weight: 700; font-size: 20px; color: var(--color-ink); margin: 1.8em 0 .4em; }
+.prose-sam p, .prose-sam ul, .prose-sam ol { margin: 0 0 1.1em; max-width: 68ch; }
+.prose-sam ul { list-style: disc; padding-inline-start: 1.3em; }
+.prose-sam ol { list-style: decimal; padding-inline-start: 1.3em; }
+.prose-sam a { color: var(--color-denim); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose-sam strong { color: var(--color-ink); }
+.prose-sam blockquote { border-inline-start: 4px solid var(--color-lamp); padding-inline-start: 1em; color: var(--color-ink); font-weight: 500; }
