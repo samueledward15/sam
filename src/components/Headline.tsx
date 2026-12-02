@@ -16,19 +16,23 @@ export function Headline() {
       <span className="relative inline-block text-[#8A93A0]">
         hard
         <svg aria-hidden="true" viewBox="0 0 220 90" className="absolute -left-[6%] top-[8%] h-[0.95em] w-[112%] overflow-visible">
-          <motion.path
-            d={reduce ? STRAIGHT : SCRIBBLE}
-            fill="none"
-            stroke="#E8962E"
-            strokeWidth={7}
-            strokeLinecap="round"
-            initial={reduce ? false : { pathLength: 0 }}
-            animate={reduce ? undefined : { pathLength: 1, d: [SCRIBBLE, SCRIBBLE, STRAIGHT] }}
-            transition={{
-              pathLength: { duration: 0.9, delay: 0.3, ease: "easeInOut" },
-              d: { duration: 2.4, times: [0, 0.55, 1], delay: 0.3, ease: "easeInOut" },
-            }}
-          />
+          {reduce ? (
+            <path d={STRAIGHT} fill="none" stroke="#E8962E" strokeWidth={7} strokeLinecap="round" />
+          ) : (
+            <motion.path
+              d={SCRIBBLE}
+              fill="none"
+              stroke="#E8962E"
+              strokeWidth={7}
+              strokeLinecap="round"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1, d: [SCRIBBLE, SCRIBBLE, STRAIGHT] }}
+              transition={{
+                pathLength: { duration: 0.9, delay: 0.3, ease: "easeInOut" },
+                d: { duration: 2.4, times: [0, 0.55, 1], delay: 0.3, ease: "easeInOut" },
+              }}
+            />
+          )}
         </svg>
       </span>{" "}
       things{" "}

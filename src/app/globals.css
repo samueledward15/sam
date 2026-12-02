@@ -48,25 +48,51 @@ body {
   border-radius: 6px;
 }
 
-/* The vector desk: each object lifts, casts a shadow and shows its label */
-.desk-wrap svg { display: block; width: 100%; height: 100%; }
-.desk-obj { cursor: pointer; outline: none; }
-.desk-obj-art {
-  transition: transform 240ms cubic-bezier(.2, .8, .2, 1), filter 240ms ease;
+/* The clay desk kit: parallax by depth, entrance, lift + label on hover */
+.desk-stage { --px: 0; --py: 0; }
+.desk-piece {
+  transform: translate3d(calc(var(--px) * var(--d) * -0.6px), calc(var(--py) * var(--d) * -0.4px), 0);
+  transition: transform 500ms cubic-bezier(.2, .8, .2, 1);
+  animation: desk-rise 700ms cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: var(--delay);
 }
-.desk-obj:hover .desk-obj-art,
-.desk-obj:focus-visible .desk-obj-art {
-  transform: translateY(-7px);
-  filter: drop-shadow(0 8px 6px rgb(30 42 59 / 0.22));
+@keyframes desk-rise {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
 }
+.desk-lift { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), filter 260ms ease; }
+a.desk-piece:hover .desk-lift,
+a.desk-piece:focus-visible .desk-lift {
+  transform: translateY(-8px);
+  filter: drop-shadow(0 10px 8px rgb(30 42 59 / 0.2));
+}
+a.desk-piece { outline: none; }
+a.desk-piece:focus-visible .desk-lift { outline: 3px solid var(--color-lamp); outline-offset: 4px; border-radius: 12px; }
 .desk-label { opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
-.desk-obj:hover .desk-label,
-.desk-obj:focus-visible .desk-label { opacity: 1; }
-.desk-glow { pointer-events: none; mix-blend-mode: screen; }
+a.desk-piece:hover .desk-label,
+a.desk-piece:focus-visible .desk-label { opacity: 1; }
+
+.desk-fade {
+  -webkit-mask-image: linear-gradient(#000 35%, transparent 88%);
+  mask-image: linear-gradient(#000 35%, transparent 88%);
+}
+.desk-sam img { clip-path: inset(0 0 35% 0); }
+.desk-glow {
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 226 150 / .7), rgb(242 182 74 / .15) 45%, transparent 70%);
+  animation: pulse-glow 2.8s ease-in-out infinite;
+}
+.desk-glow-lamp {
+  mix-blend-mode: multiply;
+  background: radial-gradient(circle, rgb(255 214 122 / .45), rgb(242 182 74 / .1) 45%, transparent 70%);
+}
+.desk-bulb > .desk-lift, .desk-bulb { transform-origin: 50% 0; }
+.desk-bulb { animation: desk-rise 700ms cubic-bezier(.2, .8, .2, 1) both, sway 5s ease-in-out 1.2s infinite; animation-delay: var(--delay), 1.4s; }
+@keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .desk-obj-art { transition: none; }
-  .desk-obj:hover .desk-obj-art, .desk-obj:focus-visible .desk-obj-art { transform: none; }
+  .desk-piece, .desk-bulb, .desk-glow { animation: none; transition: none; transform: none; }
+  a.desk-piece:hover .desk-lift { transform: none; }
 }
 
 /* Living light: Siraj flame and the idea bulb */
