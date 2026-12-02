@@ -1,0 +1,39 @@
+import Link from "next/link";
+
+// Shared header. `lang` flips the language toggle and nav labels.
+export function Header({ lang = "en" }: { lang?: "en" | "ar" }) {
+  const ar = lang === "ar";
+  const nav = ar
+    ? [{ href: "/ar#explore", label: "الشغل" }, { href: "/ideas", label: "الأفكار" }, { href: "/about", label: "عنّي" }]
+    : [{ href: "/#explore", label: "Work" }, { href: "/siraj", label: "Brands" }, { href: "/ideas", label: "Ideas" }, { href: "/about", label: "About" }];
+
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-16 md:py-7">
+      <Link href={ar ? "/ar" : "/"} className="font-display text-[30px] font-extrabold leading-none tracking-[-1px] text-ink" dir="ltr">
+        sam<span className="text-lamp">.</span>
+      </Link>
+
+      <nav aria-label="Main" className="order-3 flex w-full gap-6 text-[15px] font-semibold md:order-none md:w-auto md:gap-9">
+        {nav.map((n) => (
+          <Link key={n.href} href={n.href} className="hover:text-denim">{n.label}</Link>
+        ))}
+      </nav>
+
+      <div className="flex items-center gap-3">
+        <Link
+          href={ar ? "/" : "/ar"}
+          lang={ar ? "en" : "ar"}
+          className="inline-flex h-11 items-center rounded-full border-[1.5px] border-ink px-4 font-mono text-sm font-semibold"
+        >
+          {ar ? "EN" : "ع"}
+        </Link>
+        <Link
+          href="/cv"
+          className="inline-flex h-11 items-center rounded-full bg-denim px-5 text-[15px] font-bold text-white hover:bg-ink"
+        >
+          {ar ? "اشتغل معايا ←" : "Hire Sam →"}
+        </Link>
+      </div>
+    </header>
+  );
+}
