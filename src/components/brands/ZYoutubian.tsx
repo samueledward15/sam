@@ -145,7 +145,9 @@ export async function ZYoutubianPage() {
             {[
               { label: "يوتيوب", url: CHANNEL },
               { label: "اطلب ترشيح", url: "https://forms.gle/tjXNGU5RRNHiiT1t6" },
+              { label: "كورس محو الأمية المالية", url: "/finance/financial-literacy-course" },
               { label: "للتعاون", url: "mailto:zyoutubian@gmail.com" },
+              { label: "فيسبوك · إنستجرام · تيك توك", url: "https://linktr.ee/z_youtubian" },
             ].map((l) => (
               <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07]" style={{ borderColor: outline, boxShadow: sticker }}>
                 {l.label}

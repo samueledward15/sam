@@ -8,8 +8,9 @@ import { mdxComponents, YouTube } from "@/components/mdx";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ZYoutubianPage } from "@/components/brands/ZYoutubian";
+import { SirajPage } from "@/components/brands/Siraj";
 
-const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage };
+const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage, siraj: SirajPage };
 
 export function generateStaticParams() {
   return sections.flatMap((s) => getItems(s.slug).map((i) => ({ section: s.slug, slug: i.slug })));

@@ -142,3 +142,22 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
     repeating-linear-gradient(0deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px),
     repeating-linear-gradient(90deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px);
 }
+
+/* Siraj brand page — Papyrus theme of the Siraj design system */
+.sj { background: #f5ecdc; color: #2b1d14; }
+.sj .sj-display { font-family: var(--sj-display), Tahoma, sans-serif; }
+.sj .sj-body { font-family: var(--sj-body), Tahoma, sans-serif; }
+.sj .sj-scripture { font-family: var(--sj-scripture), Georgia, serif; }
+.sj .sj-inscription { font-family: var(--sj-inscription), Georgia, serif; }
+.sj .sj-coptic { font-family: var(--sj-coptic), sans-serif; }
+.sj .sj-eyebrow { font-family: var(--sj-body), Tahoma, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.16em; }
+.sj-grid {
+  background-color: #f1e6d2;
+  background-image: linear-gradient(#dfcdae 1px, transparent 1px), linear-gradient(90deg, #dfcdae 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.sj-band {
+  border-block: 1.5px solid #2b1d14;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='19'%3E%3Cpath d='M11 3 L17 9.5 L11 16 L5 9.5Z' fill='%23d4952a' stroke='%232b1d14' stroke-width='1'/%3E%3C/svg%3E") center / 22px 19px repeat-x;
+}
+.sj a:focus-visible { outline: 2px solid #1f3a75; outline-offset: 2px; }
