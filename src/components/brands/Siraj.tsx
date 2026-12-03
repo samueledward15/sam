@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Amiri, IBM_Plex_Sans_Arabic, Marcellus, Noto_Sans_Coptic, Reem_Kufi } from "next/font/google";
 import { SIRAJ_ICONS } from "./siraj-icons";
+import { SocialIcons } from "./SocialIcons";
 
 // Siraj (سراج) — drawn in its own design system, "Papyrus" theme:
 // papyrus page, umber ink for every word and outline, lapis brand, gold only as a fill,
@@ -10,6 +11,14 @@ const body = IBM_Plex_Sans_Arabic({ subsets: ["arabic", "latin"], weight: ["400"
 const scripture = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--sj-scripture" });
 const inscription = Marcellus({ subsets: ["latin"], weight: "400", variable: "--sj-inscription" });
 const coptic = Noto_Sans_Coptic({ subsets: ["coptic"], weight: "400", variable: "--sj-coptic" });
+
+const SOCIALS = {
+  facebook: "https://www.facebook.com/sirajcoptic",
+  instagram: "https://instagram.com/sirajcoptic",
+  tiktok: "https://tiktok.com/@sirajcoptic",
+  youtube: "https://www.youtube.com/channel/UCaQKtL1buiLzPrTql3-K2zg",
+  pinterest: "https://www.pinterest.com/sirajcoptic",
+};
 
 const LINKS = {
   interest: "https://forms.gle/srT24DjZhuX558Us5",
@@ -99,6 +108,7 @@ export async function SirajPage() {
               <Button href={LINKS.interest} solid>أدوات جاهزة للخدام · سجّل اهتمامك</Button>
               <Button href={LINKS.intro}>اعرف سراج في دقيقة</Button>
             </div>
+            <SocialIcons links={SOCIALS} size={46} className="justify-center pt-1 md:justify-start" itemClassName="border-2 bg-[#fffaf0] text-[#1f3a75] hover:bg-[#f6e2b5]" itemStyle={{ borderColor: INK }} />
           </div>
 
           {/* The mark set in an arched niche on lapis-soft */}
@@ -178,6 +188,7 @@ export async function SirajPage() {
             <Button href={LINKS.dm}>كلّمنا</Button>
             <Button href={LINKS.linktree}>كل الروابط</Button>
           </div>
+          <SocialIcons links={SOCIALS} size={52} className="justify-center" itemClassName="border-2 bg-[#fffaf0] text-[#1f3a75] hover:bg-[#f6e2b5]" itemStyle={{ borderColor: "#d4952a" }} />
           <p dir="ltr" lang="en" className="sj-body text-[15px] text-[#dbe2f1]">@sirajcoptic</p>
         </div>
       </section>

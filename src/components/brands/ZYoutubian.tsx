@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Baloo_Bhaijaan_2, Lalezar, Readex_Pro } from "next/font/google";
+import { SocialIcons } from "./SocialIcons";
 import { latestVideos, type Video } from "@/lib/youtube";
 
 // Z-Youtubian (اليوتيوبي) — drawn in the channel's own design system:
@@ -11,6 +12,12 @@ const punch = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "
 
 const CHANNEL = "https://www.youtube.com/@z-youtubian";
 const CHANNEL_ID = "UCnVt7X6c9jIvbGABnYbLgfA";
+const SOCIALS = {
+  youtube: CHANNEL,
+  facebook: "https://www.facebook.com/zyoutubian",
+  instagram: "https://instagram.com/z_youtubian",
+  tiktok: "https://tiktok.com/@z_youtubian",
+};
 
 // Used only if YouTube's feed can't be reached at build time.
 const FALLBACK: Video[] = [
@@ -59,6 +66,7 @@ export async function ZYoutubianPage() {
                 اطلب ترشيح
               </a>
             </div>
+            <SocialIcons links={SOCIALS} size={46} className="pt-1" itemClassName="border-[3px] bg-[#FFF6EC] text-[#E30E0E] hover:bg-[#F5B731]" itemStyle={{ borderColor: outline, boxShadow: `3px 3px 0 ${outline}` }} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brands/z-youtubian/mascot-idle.svg" alt="اليوتيوبي: محقق أحمر بنظارة وقبعة كاروهات" className="mx-auto w-[240px] md:w-full" />
@@ -140,6 +148,7 @@ export async function ZYoutubianPage() {
           <div>
             <h2 className="zy-display text-[34px] font-extrabold text-white">لاقيني في كل حتة</h2>
             <p dir="ltr" lang="en" className="zy-body text-right text-[16px] text-white/90">@z-youtubian</p>
+            <SocialIcons links={SOCIALS} size={52} className="mt-3" itemClassName="border-[3px] bg-[#FFF6EC] text-[#E30E0E] hover:bg-[#F5B731]" itemStyle={{ borderColor: outline, boxShadow: sticker }} />
           </div>
           <div className="flex flex-wrap gap-3">
             {[
@@ -147,7 +156,7 @@ export async function ZYoutubianPage() {
               { label: "اطلب ترشيح", url: "https://forms.gle/tjXNGU5RRNHiiT1t6" },
               { label: "كورس محو الأمية المالية", url: "/finance/financial-literacy-course" },
               { label: "للتعاون", url: "mailto:zyoutubian@gmail.com" },
-              { label: "فيسبوك · إنستجرام · تيك توك", url: "https://linktr.ee/z_youtubian" },
+              { label: "كل الروابط", url: "https://linktr.ee/z_youtubian" },
             ].map((l) => (
               <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07]" style={{ borderColor: outline, boxShadow: sticker }}>
                 {l.label}
