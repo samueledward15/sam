@@ -2,7 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ViewTransition } from "react";
 import { PIECES, pieceId } from "@/content/pieces";
-import { ClayBulb } from "./ClayBulb";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -24,17 +23,13 @@ export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, lan
             </div>
             {piece && (
               <ViewTransition name={`piece-${pieceId(piece)}`} share="morph" default="none">
-                {pieceId(piece) === "bulb" ? (
-                  <ClayBulb className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]" />
-                ) : (
-                  <Image
+                <Image
                     src={PIECES[pieceId(piece)]}
                     alt=""
                     sizes="320px"
                     priority
                     className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]"
                   />
-                )}
               </ViewTransition>
             )}
           </div>

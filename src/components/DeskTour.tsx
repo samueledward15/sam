@@ -55,8 +55,11 @@ function cameraFor(vw: number, vh: number): Cam[] {
       return wide ? aim(SW / 2, SH * 0.52, s, vw * 0.7, vh * 0.55) : aim(SW / 2, SH * 0.5, s, vw / 2, vh * 0.7);
     }
     if (stop.kind === "outro") {
-      const s = wide ? Math.min(0.66, (vh * 0.62) / stageH) : Math.min(1.02, (vh * 0.42) / stageH);
-      return aim(SW / 2, SH * 0.5, s, vw / 2, wide ? vh * 0.62 : vh * 0.66);
+      // the desk sits fully below the call to action, cord included
+      const textBottom = vh * 0.09 + (wide ? 200 : 250);
+      const room = Math.max(vh - textBottom - 16, vh * 0.3);
+      const s = Math.min(wide ? 0.66 : 1.02, room / stageH);
+      return aim(SW / 2, 0, s, vw / 2, textBottom + 8);
     }
     const f = focusOf(stop.piece)!;
     const targetH = wide ? vh * 0.56 : vh * 0.36;
@@ -209,7 +212,7 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
         {/* HERO */}
         <motion.div
           style={{ opacity: heroOpacity, y: heroY }}
-          className={`absolute z-20 flex flex-col gap-6 px-5 md:px-16 ${wide ? "left-0 top-1/2 w-[46%] -translate-y-[46%]" : "inset-x-0 top-[128px]"} ${active === 0 ? "" : "pointer-events-none"}`}
+          className={`tour-hero absolute z-20 flex flex-col gap-6 px-5 md:px-16 ${wide ? "inset-y-0 left-0 w-[46%] justify-center pb-10 pt-[110px]" : "inset-x-0 top-[128px]"} ${active === 0 ? "" : "pointer-events-none"}`}
         >
           <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">SAMUEL EDWARD — ALEXANDRIA, EG</p>
           <Headline />
@@ -225,7 +228,7 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
         </motion.div>
 
         {/* scroll hint */}
-        <motion.p style={{ opacity: hintOpacity }} className="pointer-events-none absolute bottom-6 left-1/2 z-20 -translate-x-1/2 font-mono text-[12px] font-semibold tracking-[2px] text-muted">
+        <motion.p style={{ opacity: hintOpacity }} className={`pointer-events-none absolute bottom-6 z-20 -translate-x-1/2 font-mono text-[12px] font-semibold tracking-[2px] text-muted ${wide ? "left-[70%]" : "left-1/2"}`}>
           <span className="tour-bounce inline-block">SCROLL TO EXPLORE ↓</span>
         </motion.p>
 

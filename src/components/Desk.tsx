@@ -4,11 +4,10 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useRef, ViewTransition } from "react";
 import { ClayTable } from "./ClayTable";
-import { ClayBulb } from "./ClayBulb";
 
 import { PIECES } from "@/content/pieces";
 
-const { chalkboard, sam, mic, blueprint, books, lamp, laptop, jar } = PIECES;
+const { chalkboard, bulb, sam, mic, blueprint, books, lamp, laptop, jar } = PIECES;
 
 // Sam's desk — v6: clay pieces (Gemini renders, cut out with rembg) around an SVG clay table.
 // Layout follows the approved full-scene render, in its own 2576 × 1720 space.
@@ -25,18 +24,18 @@ type Piece = {
 const pieces: Piece[] = [
   { id: "chalkboard", src: chalkboard, x: 560, bottom: 650, w: 480, z: 1, depth: 4, href: "/teaching", label: "Teaching", delay: 0.15 },
   { id: "sam", src: sam, x: 840, bottom: 2080, w: 900, z: 3, depth: 8, href: "/about", label: "About Sam", delay: 0.05, className: "desk-sam" },
-  { id: "mic", src: mic, x: 700, bottom: 1192, w: 157, z: 6, depth: 12, href: "/content", label: "Content", delay: 0.35 },
-  { id: "blueprint", src: blueprint, x: 200, bottom: 1300, w: 600, z: 7, depth: 13, href: "/engineering", label: "Engineering", delay: 0.3 },
-  { id: "books", src: books, x: 860, bottom: 1292, w: 330, z: 7, depth: 13, href: "/history", label: "Church History", delay: 0.4 },
+  { id: "mic", src: mic, x: 712, bottom: 1192, w: 157, z: 6, depth: 12, href: "/content", label: "Content", delay: 0.35 },
+  { id: "blueprint", src: blueprint, x: 150, bottom: 1300, w: 540, z: 7, depth: 13, href: "/engineering", label: "Engineering", delay: 0.3 },
+  { id: "books", src: books, x: 890, bottom: 1292, w: 330, z: 7, depth: 13, href: "/history", label: "Church History", delay: 0.4 },
   { id: "laptop", src: laptop, x: 1610, bottom: 1258, w: 620, z: 6, depth: 13, href: "/apps", label: "Apps", delay: 0.5 },
   { id: "lamp", src: lamp, x: 1345, bottom: 1282, w: 230, z: 8, depth: 14, href: "/siraj", label: "Siraj", delay: 0.45 },
   { id: "jar", src: jar, x: 2150, bottom: 1284, w: 156, z: 8, depth: 14, href: "/finance", label: "Finance", delay: 0.55 },
 ];
 
 // Centre and height of every object, in stage units — the tour's camera aims at these.
-export const BULB = { x: 1775, w: 100, cordTop: 0, h: 624 };
+export const BULB = { x: 1765, w: 120, h: 624 };
 export function focusOf(id: string): { cx: number; cy: number; h: number } | undefined {
-  if (id === "bulb") return { cx: BULB.x + BULB.w / 2, cy: 520, h: 300 };
+  if (id === "bulb") return { cx: BULB.x + BULB.w / 2, cy: 500, h: 300 };
   // Sam: aim at his face and shoulders, not the whole chair
   if (id === "sam") return { cx: 1290, cy: 620, h: 760 };
   const p = pieces.find((q) => q.id === id);
@@ -86,14 +85,15 @@ export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean })
         href="/ideas"
         aria-label="Ideas"
         className={`desk-piece desk-bulb absolute ${focus === "bulb" ? "is-focus" : ""}`}
-        style={{ left: pct(1775, SW), top: 0, width: pct(100, SW), height: pct(624, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}
+        style={{ left: pct(BULB.x, SW), top: 0, width: pct(BULB.w, SW), height: pct(BULB.h, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}
       >
-        <span className="desk-glow absolute left-1/2 top-[85%] aspect-square w-[420%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
-        <span className="absolute left-1/2 top-0 h-[72%] w-[3px] -translate-x-1/2 bg-[#2B3440]" />
+        <span className="desk-glow absolute left-1/2 top-[84%] aspect-square w-[340%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
+        {/* clay cord, fading in from above, meets the cord stub in the render */}
+        <span className="desk-cord absolute left-1/2 top-0 w-[10.7%] -translate-x-1/2 rounded-full bg-[#303133]" style={{ height: "62%" }} />
         <span className="desk-lift absolute bottom-0 left-0 w-full">
           <Label text="Ideas" />
           <ViewTransition name="piece-bulb" share="morph" default="none">
-            <ClayBulb className="block h-auto w-full" />
+            <Image src={bulb} alt="" sizes="(max-width: 900px) 40vw, 16vw" priority className="block h-auto w-full" />
           </ViewTransition>
         </span>
       </Link>

@@ -178,3 +178,13 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 ::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
 ::view-transition-image-pair(.morph) { animation-name: via-blur; }
 @keyframes via-blur { 35% { filter: blur(2px); } }
+.desk-cord {
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+/* short laptop screens: keep the hero inside the first screen */
+@media (min-width: 900px) and (max-height: 780px) {
+  .tour-hero { gap: 1rem; }
+  .tour-hero h1 { font-size: 58px; letter-spacing: -2px; }
+  .tour-hero p { font-size: 18px; }
+}
