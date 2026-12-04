@@ -1,4 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ViewTransition } from "react";
+import { PIECES, pieceId } from "@/content/pieces";
+import { ClayBulb } from "./ClayBulb";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -19,8 +23,19 @@ export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, lan
               <h1 lang={lang} dir={lang === "ar" ? "rtl" : undefined} className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
             </div>
             {piece && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={piece} alt="" className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]" />
+              <ViewTransition name={`piece-${pieceId(piece)}`} share="morph" default="none">
+                {pieceId(piece) === "bulb" ? (
+                  <ClayBulb className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]" />
+                ) : (
+                  <Image
+                    src={PIECES[pieceId(piece)]}
+                    alt=""
+                    sizes="320px"
+                    priority
+                    className="section-piece hidden h-[150px] w-auto shrink-0 drop-shadow-[0_14px_14px_rgba(30,42,59,0.18)] sm:block md:h-[190px]"
+                  />
+                )}
+              </ViewTransition>
             )}
           </div>
           <div className="p-8 md:p-12">{children}</div>

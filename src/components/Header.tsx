@@ -1,14 +1,14 @@
 import Link from "next/link";
 
 // Shared header. `lang` flips the language toggle and nav labels.
-export function Header({ lang = "en" }: { lang?: "en" | "ar" }) {
+export function Header({ lang = "en", overlay = false }: { lang?: "en" | "ar"; overlay?: boolean }) {
   const ar = lang === "ar";
   const nav = ar
     ? [{ href: "/ar#explore", label: "الشغل" }, { href: "/ideas", label: "الأفكار" }, { href: "/about", label: "عنّي" }]
     : [{ href: "/#explore", label: "Work" }, { href: "/siraj", label: "Brands" }, { href: "/ideas", label: "Ideas" }, { href: "/about", label: "About" }];
 
   return (
-    <header className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-16 md:py-7">
+    <header className={`flex flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-16 md:py-7 ${overlay ? "absolute inset-x-0 top-0 z-40" : ""}`}>
       <Link href={ar ? "/ar" : "/"} className="font-display text-[30px] font-extrabold leading-none tracking-[-1px] text-ink" dir="ltr">
         sam<span className="text-lamp">.</span>
       </Link>

@@ -64,7 +64,7 @@ body {
   from { opacity: 0; translate: 0 18px; }
   to { opacity: 1; translate: 0 0; }
 }
-.desk-lift { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), filter 260ms ease; }
+.desk-lift { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), filter 500ms ease, opacity 500ms ease; }
 a.desk-piece:hover .desk-lift,
 a.desk-piece:focus-visible .desk-lift {
   transform: translateY(-8px);
@@ -161,3 +161,20 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='19'%3E%3Cpath d='M11 3 L17 9.5 L11 16 L5 9.5Z' fill='%23d4952a' stroke='%232b1d14' stroke-width='1'/%3E%3C/svg%3E") center / 22px 19px repeat-x;
 }
 .sj a:focus-visible { outline: 2px solid #1f3a75; outline-offset: 2px; }
+
+/* Desk tour: the focused object stays sharp, the rest of the desk falls out of focus */
+.desk-stage.has-focus .desk-piece:not(.is-focus) .desk-lift { opacity: .38; filter: blur(2.5px) saturate(.6); }
+.desk-stage.has-focus .desk-piece.is-focus .desk-lift { filter: drop-shadow(0 18px 18px rgb(30 42 59 / .16)); }
+.desk-stage.has-focus .desk-label { display: none; }
+.tour-light {
+  background:
+    radial-gradient(60% 55% at 68% 58%, rgb(255 222 160 / .45), transparent 70%),
+    radial-gradient(40% 30% at 70% 92%, rgb(163 111 76 / .10), transparent 70%);
+}
+@keyframes tour-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.tour-bounce { animation: tour-bounce 1.8s ease-in-out infinite; }
+
+/* Page morphs: an object flies from the desk into its section header */
+::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+::view-transition-image-pair(.morph) { animation-name: via-blur; }
+@keyframes via-blur { 35% { filter: blur(2px); } }

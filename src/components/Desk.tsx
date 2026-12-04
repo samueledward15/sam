@@ -2,24 +2,19 @@
 
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, ViewTransition } from "react";
 import { ClayTable } from "./ClayTable";
+import { ClayBulb } from "./ClayBulb";
 
-import chalkboard from "../../public/desk/chalkboard.webp";
-import bulb from "../../public/desk/bulb.webp";
-import sam from "../../public/desk/sam.webp";
-import mic from "../../public/desk/mic.webp";
-import blueprint from "../../public/desk/blueprint.webp";
-import books from "../../public/desk/books.webp";
-import lamp from "../../public/desk/lamp.webp";
-import laptop from "../../public/desk/laptop.webp";
-import jar from "../../public/desk/jar.webp";
+import { PIECES } from "@/content/pieces";
+
+const { chalkboard, sam, mic, blueprint, books, lamp, laptop, jar } = PIECES;
 
 // Sam's desk — v6: clay pieces (Gemini renders, cut out with rembg) around an SVG clay table.
 // Layout follows the approved full-scene render, in its own 2576 × 1720 space.
 // Each piece: x (left), bottom (where it stands), w (width); height comes from the image.
-const SW = 2576;
-const SH = 1720;
+export const SW = 2576;
+export const SH = 1720;
 
 type Piece = {
   id: string; src: StaticImageData; x: number; bottom: number; w: number; z: number;
@@ -38,6 +33,18 @@ const pieces: Piece[] = [
   { id: "jar", src: jar, x: 2150, bottom: 1284, w: 156, z: 8, depth: 14, href: "/finance", label: "Finance", delay: 0.55 },
 ];
 
+// Centre and height of every object, in stage units — the tour's camera aims at these.
+export const BULB = { x: 1775, w: 100, cordTop: 0, h: 624 };
+export function focusOf(id: string): { cx: number; cy: number; h: number } | undefined {
+  if (id === "bulb") return { cx: BULB.x + BULB.w / 2, cy: 520, h: 300 };
+  // Sam: aim at his face and shoulders, not the whole chair
+  if (id === "sam") return { cx: 1290, cy: 620, h: 760 };
+  const p = pieces.find((q) => q.id === id);
+  if (!p) return undefined;
+  const h = (p.w * p.src.height) / p.src.width;
+  return { cx: p.x + p.w / 2, cy: p.bottom - h / 2, h };
+}
+
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 function Label({ text }: { text: string }) {
@@ -48,7 +55,7 @@ function Label({ text }: { text: string }) {
   );
 }
 
-export function Desk() {
+export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
 
   // Mouse parallax: the stage exposes --px/--py in [-1, 1]; each piece moves by its depth.
@@ -69,7 +76,7 @@ export function Desk() {
       ref={stage}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
-      className="desk-stage desk-stage-fade relative w-full overflow-hidden"
+      className={`desk-stage ${fade ? "desk-stage-fade" : ""} relative w-full ${focus ? "has-focus" : ""}`}
       style={{ aspectRatio: `${SW} / ${SH}` }}
       role="group"
       aria-label="Sam's desk — each object opens a section"
@@ -78,14 +85,16 @@ export function Desk() {
       <Link
         href="/ideas"
         aria-label="Ideas"
-        className="desk-piece desk-bulb absolute"
+        className={`desk-piece desk-bulb absolute ${focus === "bulb" ? "is-focus" : ""}`}
         style={{ left: pct(1775, SW), top: 0, width: pct(100, SW), height: pct(624, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}
       >
         <span className="desk-glow absolute left-1/2 top-[85%] aspect-square w-[420%] -translate-x-1/2 -translate-y-1/2 rounded-full" />
         <span className="absolute left-1/2 top-0 h-[72%] w-[3px] -translate-x-1/2 bg-[#2B3440]" />
         <span className="desk-lift absolute bottom-0 left-0 w-full">
           <Label text="Ideas" />
-          <Image src={bulb} alt="" sizes="60px" className="block h-auto w-full" priority />
+          <ViewTransition name="piece-bulb" share="morph" default="none">
+            <ClayBulb className="block h-auto w-full" />
+          </ViewTransition>
         </span>
       </Link>
 
@@ -104,10 +113,12 @@ export function Desk() {
           ["--d" as string]: p.depth, ["--delay" as string]: `${p.delay}s`,
         };
         return (
-          <Link key={p.id} href={p.href} aria-label={p.label} className={`desk-piece absolute ${p.className ?? ""}`} style={style}>
+          <Link key={p.id} href={p.href} aria-label={p.label} className={`desk-piece absolute ${p.className ?? ""} ${focus === p.id ? "is-focus" : ""}`} style={style}>
             <span className="desk-lift relative block">
               <Label text={p.label} />
-              <Image src={p.src} alt="" sizes={`${Math.round(p.w * 0.45)}px`} priority className="block h-auto w-full" />
+              <ViewTransition name={`piece-${p.id}`} share="morph" default="none">
+                <Image src={p.src} alt="" sizes={p.id === "sam" ? "(max-width: 900px) 90vw, 45vw" : "(max-width: 900px) 60vw, 34vw"} priority className="block h-auto w-full" />
+              </ViewTransition>
             </span>
           </Link>
         );
