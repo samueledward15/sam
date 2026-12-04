@@ -49,7 +49,7 @@ export async function ZYoutubianPage() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 rounded-[28px] border-[3px] bg-[#FFF6EC] p-6 md:grid-cols-[1fr_360px] md:p-12" style={{ borderColor: outline, boxShadow: `8px 8px 0 ${outline}` }}>
           <div className="flex flex-col gap-5">
             <p className="zy-body text-[15px] font-bold text-[#C20A0F]">قناة ترشيحات · Recommendation channel</p>
-            <h1 className="zy-punch text-[72px] leading-[1.05] text-[#E30E0E] md:text-[112px]" style={{ WebkitTextStroke: `3px ${outline}`, textShadow: `5px 5px 0 ${outline}` }}>اليوتيوبي</h1>
+            <h1 className="zy-punch text-[72px] leading-[1.05] text-[#E30E0E] md:text-[112px]" style={{ WebkitTextStroke: `6px ${outline}`, paintOrder: "stroke fill", textShadow: `5px 5px 0 ${outline}` }}>اليوتيوبي</h1>
             <p className="zy-display text-[30px] font-extrabold leading-tight text-[#2E0E07] md:text-[40px]">
               يوتيوبي <span className="relative isolate inline-block">مش<span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-[#F5B731]" /></span> يوتيوبر.
             </p>
