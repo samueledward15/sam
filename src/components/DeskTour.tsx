@@ -126,7 +126,7 @@ function Panel({ stop, count, wide }: { stop: Extract<Stop, { kind: "piece" }>; 
 // Reduced motion: the desk as a still hero, then a plain index of what's on it.
 function StillDesk() {
   return (
-    <section className="flex flex-col gap-10 px-5 pb-16 md:px-16">
+    <section className="flex flex-col gap-10 px-5 pb-16 pt-[124px] md:px-16 md:pt-[130px]">
       <div className="flex flex-col items-center gap-8 lg:flex-row">
         <div className="flex w-full flex-col gap-7 lg:w-[500px] lg:shrink-0">
           <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">SAMUEL EDWARD — ALEXANDRIA, EG</p>

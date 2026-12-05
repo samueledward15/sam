@@ -65,15 +65,16 @@ body {
   to { opacity: 1; translate: 0 0; }
 }
 .desk-lift { transition: transform 260ms cubic-bezier(.2, .8, .2, 1), filter 500ms ease, opacity 500ms ease; }
-a.desk-piece:hover .desk-lift,
+@media (hover: hover) { a.desk-piece:hover .desk-lift,
 a.desk-piece:focus-visible .desk-lift {
   transform: translateY(-8px);
   filter: drop-shadow(0 10px 8px rgb(30 42 59 / 0.2));
-}
+} }
 a.desk-piece { outline: none; }
 a.desk-piece:focus-visible .desk-lift { outline: 3px solid var(--color-lamp); outline-offset: 4px; border-radius: 12px; }
 .desk-label { opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
-a.desk-piece:hover .desk-label,
+/* hover labels only where there is a real pointer — a tap on a phone must not leave one stuck */
+@media (hover: hover) { a.desk-piece:hover .desk-label { opacity: 1; } }
 a.desk-piece:focus-visible .desk-label { opacity: 1; }
 
 .desk-fade-unused {
