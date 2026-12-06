@@ -9,8 +9,9 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ZYoutubianPage } from "@/components/brands/ZYoutubian";
 import { SirajPage } from "@/components/brands/Siraj";
+import { ComntPage } from "@/components/brands/Comnt";
 
-const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage, siraj: SirajPage };
+const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage, siraj: SirajPage, comnt: ComntPage };
 
 export function generateStaticParams() {
   return sections.flatMap((s) => getItems(s.slug).map((i) => ({ section: s.slug, slug: i.slug })));

@@ -189,3 +189,24 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
   .tour-hero h1 { font-size: 58px; letter-spacing: -2px; }
   .tour-hero p { font-size: 18px; }
 }
+
+/* Comnt Academy brand page — Comnt design system (flat, 3px navy outlines, no shadows) */
+.cm { background: #FFFBF3; color: #22375C; font-family: var(--cm-arabic), var(--cm-body), system-ui, sans-serif; }
+.cm .cm-poster { font-family: var(--cm-poster), var(--cm-brand), system-ui, sans-serif; font-weight: 400; }
+.cm .cm-brand { font-family: var(--cm-brand), var(--cm-body), system-ui, sans-serif; }
+.cm .cm-eyebrow { font: 800 14px/1 var(--cm-brand), system-ui, sans-serif; color: #347403; }
+.cm .cm-chip {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border-radius: 999px;
+  border: 2.5px solid #22375C; background: #F3EAD7; color: #22375C; font: 800 13px/1.2 var(--cm-brand), system-ui, sans-serif; white-space: nowrap;
+}
+.cm .cm-chip-mint { background: #7BB526; }
+.cm .cm-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  border: 3px solid #22375C; background: #fff; color: #22375C; font: 800 16.5px/1 var(--cm-brand), system-ui, sans-serif; transition: transform .12s ease;
+}
+.cm .cm-btn:hover { transform: translateY(-2px); }
+.cm .cm-btn-mint { background: #7BB526; }
+.cm .cm-btn-navy { background: #22375C; color: #fff; }
+.cm .cm-stat { display: inline-flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 500; }
+.cm .cm-stat b { font: 800 30px/1 var(--cm-brand), system-ui, sans-serif; color: #8FD13A; }
+.cm a:focus-visible { outline: 3px solid #7BB526; outline-offset: 3px; }

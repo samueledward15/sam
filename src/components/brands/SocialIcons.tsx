@@ -48,19 +48,33 @@ export function SocialIcons({
     <ul className={`flex flex-wrap items-center gap-3 ${className}`} aria-label="Social media">
       {(Object.keys(links) as Social[]).map((k) => (
         <li key={k}>
-          <a
-            href={links[k]}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={NAMES[k]}
-            title={NAMES[k]}
-            className={`inline-flex items-center justify-center rounded-full transition-transform hover:-translate-y-0.5 ${itemClassName}`}
-            style={{ width: size, height: size, ...itemStyle }}
-          >
-            <svg viewBox="0 0 24 24" width={size * 0.5} height={size * 0.5} fill="currentColor" aria-hidden>
-              <Glyph name={k} />
-            </svg>
-          </a>
+          {links[k] ? (
+            <a
+              href={links[k]}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={NAMES[k]}
+              title={NAMES[k]}
+              className={`inline-flex items-center justify-center rounded-full transition-transform hover:-translate-y-0.5 ${itemClassName}`}
+              style={{ width: size, height: size, ...itemStyle }}
+            >
+              <svg viewBox="0 0 24 24" width={size * 0.5} height={size * 0.5} fill="currentColor" aria-hidden>
+                <Glyph name={k} />
+              </svg>
+            </a>
+          ) : (
+            // account not opened yet: shown, but quiet and not clickable
+            <span
+              title={`${NAMES[k]} — soon`}
+              aria-label={`${NAMES[k]} (coming soon)`}
+              className={`inline-flex items-center justify-center rounded-full opacity-40 ${itemClassName}`}
+              style={{ width: size, height: size, ...itemStyle }}
+            >
+              <svg viewBox="0 0 24 24" width={size * 0.5} height={size * 0.5} fill="currentColor" aria-hidden>
+                <Glyph name={k} />
+              </svg>
+            </span>
+          )}
         </li>
       ))}
     </ul>
