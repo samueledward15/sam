@@ -4,8 +4,8 @@ import Link from "next/link";
 export function Header({ lang = "en", overlay = false }: { lang?: "en" | "ar"; overlay?: boolean }) {
   const ar = lang === "ar";
   const nav = ar
-    ? [{ href: "/ar#explore", label: "الشغل" }, { href: "/ideas", label: "الأفكار" }, { href: "/about", label: "عنّي" }]
-    : [{ href: "/#explore", label: "Work" }, { href: "/siraj", label: "Brands" }, { href: "/ideas", label: "Ideas" }, { href: "/about", label: "About" }];
+    ? [{ href: "/ar#explore", label: "الشغل" }, { href: "/brands", label: "البراندات" }, { href: "/ideas", label: "الأفكار" }, { href: "/about", label: "عنّي" }]
+    : [{ href: "/#explore", label: "Work" }, { href: "/brands", label: "Brands" }, { href: "/ideas", label: "Ideas" }, { href: "/about", label: "About" }];
 
   return (
     <header className={`flex flex-wrap items-center justify-between gap-4 px-5 py-5 md:px-16 md:py-7 ${overlay ? "absolute inset-x-0 top-0 z-40" : ""}`}>

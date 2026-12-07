@@ -22,37 +22,67 @@ const SECTION_ORDER: [string, string][] = [
   ["lamp", "siraj"], ["laptop", "apps"], ["jar", "finance"], ["bulb", "ideas"],
 ];
 
-const STOPS: Stop[] = [
-  { kind: "hero" },
-  {
-    kind: "piece", piece: "sam", href: "/about", part: "00", object: "The person at the desk", title: "Hi, I'm Samuel.",
-    line: "Mechanical engineer from Alexandria, teacher for ten years, and a builder of apps, courses and content. Everything I make sits on this desk.",
-    cta: "About me",
-  },
-  ...SECTION_ORDER.map(([piece, slug]): Stop => {
-    const s = sections.find((x) => x.slug === slug)!;
-    return { kind: "piece", piece, slug, href: `/${slug}`, part: s.part, object: s.object, title: s.title, line: s.blurb, cta: `Open ${s.title}` };
-  }),
-  { kind: "outro" },
-];
+type Lang = "en" | "ar";
 
-const N = STOPS.length;
+const COPY = {
+  en: {
+    eyebrow: "SAMUEL EDWARD — ALEXANDRIA, EG",
+    sub: ["Engineer by training.", "Teacher by heart.", "Builder by habit."],
+    tour: "Take the tour ↓", cv: "See my CV", hint: "SCROLL TO EXPLORE ↓",
+    me: { object: "The person at the desk", title: "Hi, I'm Samuel.", line: "Mechanical engineer from Alexandria, teacher for ten years, and a builder of apps, courses and content. Everything I make sits on this desk.", cta: "About me" },
+    open: (t: string) => `Open ${t}`,
+    part: (p: string, o: string) => `PART ${p} — ${o.toUpperCase()}`,
+    count: (n: number) => (n > 0 ? `${n} ${n === 1 ? "PIECE" : "PIECES"} OF WORK` : "BEING DRAWN — COMING SOON"),
+    outroEyebrow: "THAT'S THE DESK", outroA: "Let's make something ", outroB: "simple.",
+    hire: "Hire Sam →", hello: "Say hello", top: "Back to top ↑", rail: "Tour stops", index: "On the desk",
+  },
+  ar: {
+    eyebrow: "صموئيل إدوارد — إسكندرية",
+    sub: ["مهندس بالدراسة.", "مدرّس بالقلب.", "بنّاء بالعادة."],
+    tour: "خد جولة ↓", cv: "السيرة الذاتية", hint: "انزل عشان تتفرج ↓",
+    me: { object: "اللي قاعد على المكتب", title: "أهلًا، أنا صموئيل.", line: "مهندس ميكانيكا من إسكندرية، بدرّس بقالي عشر سنين، وببني تطبيقات وكورسات ومحتوى. كل حاجة بعملها موجودة على المكتب ده.", cta: "عنّي" },
+    open: (t: string) => `افتح ${t}`,
+    part: (p: string, o: string) => `الجزء ${p} — ${o}`,
+    count: (n: number) => (n === 0 ? "لسه بنرسمه — قريبًا" : n === 1 ? "مشروع واحد" : n === 2 ? "مشروعين" : `${n} مشاريع`),
+    outroEyebrow: "ده المكتب", outroA: "يلا نعمل حاجة ", outroB: "بسيطة.",
+    hire: "اشتغل معايا ←", hello: "قول أهلًا", top: "ارجع لفوق ↑", rail: "محطات الجولة", index: "على المكتب",
+  },
+};
+
+function stopsFor(lang: Lang): Stop[] {
+  const c = COPY[lang];
+  return [
+    { kind: "hero" },
+    { kind: "piece", piece: "sam", href: "/about", part: "00", ...c.me },
+    ...SECTION_ORDER.map(([piece, slug]): Stop => {
+      const s = sections.find((x) => x.slug === slug)!;
+      const t = lang === "ar" ? s.ar : s;
+      return { kind: "piece", piece, slug, href: `/${slug}`, part: s.part, object: t.object, title: t.title, line: t.blurb, cta: c.open(t.title) };
+    }),
+    { kind: "outro" },
+  ];
+}
+
+const N = SECTION_ORDER.length + 3;
 const STEP_VH = 90; // scroll length of one stop
 const HOLD = 0.28; // how long the camera rests on each stop (in stops)
 
 type Cam = { x: number; y: number; s: number };
 
 // Where the camera sits for every stop, for a viewport of vw × vh. The stage is laid out vw wide at scale 1.
-function cameraFor(vw: number, vh: number): Cam[] {
+function cameraFor(vw: number, vh: number, stops: Stop[], rtl: boolean): Cam[] {
   const wide = vw >= 900;
   const base = vw / SW; // stage px per stage unit at scale 1
   const stageH = vw * (SH / SW);
-  const aim = (cx: number, cy: number, s: number, tx: number, ty: number): Cam => ({ x: tx - cx * base * s, y: ty - cy * base * s, s });
+  const aim = (cx: number, cy: number, s: number, tx0: number, ty: number): Cam => {
+    const tx = rtl ? vw - tx0 : tx0; // Arabic reads from the right: the desk sits on the left
+    return { x: tx - cx * base * s, y: ty - cy * base * s, s };
+  };
 
-  return STOPS.map((stop) => {
+  return stops.map((stop) => {
     if (stop.kind === "hero") {
       const s = wide ? Math.min(0.64, (vh * 0.8) / stageH) : Math.min(1.08, (vh * 0.46) / stageH);
-      return wide ? aim(SW / 2, SH * 0.52, s, vw * 0.7, vh * 0.55) : aim(SW / 2, SH * 0.5, s, vw / 2, vh * 0.7);
+      return wide ? aim(SW / 2, SH * 0.52, s, vw * 0.7, vh * 0.55) : aim(SW / 2, SH * 0.5, s, vw / 2, vh * (rtl ? 0.74 : 0.7));
     }
     if (stop.kind === "outro") {
       // the desk sits fully below the call to action, cord included
@@ -94,7 +124,9 @@ function useCamera(t: MotionValue<number>, cams: Cam[]) {
   return { x, y, s };
 }
 
-function Panel({ stop, count, wide }: { stop: Extract<Stop, { kind: "piece" }>; count?: number; wide: boolean }) {
+function Panel({ stop, count, wide, lang }: { stop: Extract<Stop, { kind: "piece" }>; count?: number; wide: boolean; lang: Lang }) {
+  const c = COPY[lang];
+  const ar = lang === "ar";
   return (
     <motion.div
       key={stop.piece}
@@ -104,55 +136,83 @@ function Panel({ stop, count, wide }: { stop: Extract<Stop, { kind: "piece" }>; 
       transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
       className={wide ? "flex max-w-[460px] flex-col gap-5" : "flex flex-col gap-3"}
     >
-      <p className="font-mono text-[12px] font-semibold tracking-[1.5px] text-denim md:text-[13px]">
-        PART {stop.part} — {stop.object.toUpperCase()}
+      <p className={`text-denim ${ar ? "text-[14px] font-bold" : "font-mono text-[12px] font-semibold tracking-[1.5px] md:text-[13px]"}`}>
+        {c.part(stop.part, stop.object)}
       </p>
-      <h2 className="font-display text-[40px] font-extrabold leading-[0.98] tracking-[-1.5px] md:text-[68px] md:tracking-[-2.5px]">{stop.title}</h2>
-      <p className="text-[17px] leading-[1.5] text-ink-soft md:text-[21px]">{stop.line}</p>
+      <h2 className={ar ? "text-[38px] font-extrabold leading-[1.25] md:text-[60px]" : "font-display text-[40px] font-extrabold leading-[0.98] tracking-[-1.5px] md:text-[68px] md:tracking-[-2.5px]"}>{stop.title}</h2>
+      <p className={`text-ink-soft ${ar ? "text-[17px] leading-[1.8] md:text-[20px]" : "text-[17px] leading-[1.5] md:text-[21px]"}`}>{stop.line}</p>
       <div className="flex flex-wrap items-center gap-4 pt-1">
         <Link href={stop.href} className="inline-flex h-[50px] items-center rounded-full bg-ink px-6 font-bold text-white transition-colors hover:bg-denim">
-          {stop.cta} →
+          {stop.cta} {ar ? "←" : "→"}
         </Link>
         {count !== undefined && (
-          <span className="font-mono text-[12px] font-semibold tracking-[1px] text-muted">
-            {count > 0 ? `${count} ${count === 1 ? "PIECE" : "PIECES"} OF WORK` : "BEING DRAWN — COMING SOON"}
-          </span>
+          <span className={`text-muted ${ar ? "text-[14px] font-bold" : "font-mono text-[12px] font-semibold tracking-[1px]"}`}>{c.count(count)}</span>
         )}
       </div>
     </motion.div>
   );
 }
 
+function HeroText({ lang }: { lang: Lang }) {
+  const c = COPY[lang];
+  if (lang === "ar") {
+    return (
+      <>
+        <p className="text-[15px] font-bold text-denim">{c.eyebrow}</p>
+        <h1 className="text-[44px] font-extrabold leading-[1.25] md:text-[76px]">
+          بخلّي <span className="text-[#8A93A0] line-through decoration-lamp decoration-[6px]">الصعب</span>
+          <br />
+          <span className="text-denim">بسيط.</span>
+        </h1>
+        <p className="text-[17px] font-medium leading-[1.6] text-ink-soft md:text-[22px] md:leading-[1.7]">{c.sub.map((l) => <span key={l} className="block">{l}</span>)}</p>
+      </>
+    );
+  }
+  return (
+    <>
+      <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">{c.eyebrow}</p>
+      <Headline />
+      <p className="text-[19px] font-medium leading-[1.45] text-ink-soft md:text-[22px]">{c.sub.map((l) => <span key={l} className="block">{l}</span>)}</p>
+    </>
+  );
+}
+
 // Reduced motion: the desk as a still hero, then a plain index of what's on it.
-function StillDesk() {
+function StillDesk({ lang }: { lang: Lang }) {
+  const c = COPY[lang];
+  const ar = lang === "ar";
   return (
     <section className="flex flex-col gap-10 px-5 pb-16 pt-[124px] md:px-16 md:pt-[130px]">
       <div className="flex flex-col items-center gap-8 lg:flex-row">
         <div className="flex w-full flex-col gap-7 lg:w-[500px] lg:shrink-0">
-          <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">SAMUEL EDWARD — ALEXANDRIA, EG</p>
-          <Headline />
-          <p className="text-[20px] font-medium leading-[1.45] text-ink-soft md:text-[22px]">Engineer by training.<br />Teacher by heart.<br />Builder by habit.</p>
+          <HeroText lang={lang} />
         </div>
-        <div className="w-full flex-1"><Desk /></div>
+        <div className="w-full flex-1" dir="ltr"><Desk /></div>
       </div>
-      <nav id="explore" aria-label="On the desk">
+      <nav id="explore" aria-label={c.index}>
         <ul className="grid gap-x-10 border-t-[1.5px] border-ink sm:grid-cols-2">
-          {sections.map((s) => (
-            <li key={s.slug} className="border-b border-ink/20">
-              <Link href={`/${s.slug}`} className="flex items-baseline gap-4 py-4 hover:text-denim">
-                <span className="font-mono text-[12px] font-semibold text-denim">{s.part}</span>
-                <span className="font-display text-[22px] font-extrabold">{s.title}</span>
-                <span className="hidden text-[14px] text-muted md:inline">{s.blurb}</span>
-              </Link>
-            </li>
-          ))}
+          {sections.map((s) => {
+            const t = ar ? s.ar : s;
+            return (
+              <li key={s.slug} className="border-b border-ink/20">
+                <Link href={`/${s.slug}`} className="flex items-baseline gap-4 py-4 hover:text-denim">
+                  <span className="font-mono text-[12px] font-semibold text-denim">{s.part}</span>
+                  <span className={ar ? "text-[21px] font-extrabold" : "font-display text-[22px] font-extrabold"}>{t.title}</span>
+                  <span className="hidden text-[14px] text-muted md:inline">{t.blurb}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </section>
   );
 }
 
-export function DeskTour({ counts }: { counts: Record<string, number> }) {
+export function DeskTour({ counts, lang = "en" }: { counts: Record<string, number>; lang?: Lang }) {
+  const c = COPY[lang];
+  const rtl = lang === "ar";
+  const stops = useMemo(() => stopsFor(lang), [lang]);
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<{ vw: number; vh: number } | null>(null);
@@ -170,7 +230,7 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
   const t = useTransform(smooth, (p) => p * (N - 1));
   useMotionValueEvent(t, "change", (v) => setActive(Math.min(N - 1, Math.max(0, Math.round(v)))));
 
-  const cams = useMemo(() => (size ? cameraFor(size.vw, size.vh) : STOPS.map(() => ({ x: 0, y: 0, s: 1 }))), [size]);
+  const cams = useMemo(() => (size ? cameraFor(size.vw, size.vh, stops, rtl) : stops.map(() => ({ x: 0, y: 0, s: 1 }))), [size, stops, rtl]);
   const cam = useCamera(t, cams);
 
   const heroOpacity = useTransform(t, [0, 0.35], [1, 0]);
@@ -178,10 +238,10 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
   const outroOpacity = useTransform(t, [N - 1.4, N - 1 - HOLD], [0, 1]);
   const hintOpacity = useTransform(t, [0, 0.15], [1, 0]);
 
-  if (reduce) return <StillDesk />;
+  if (reduce) return <StillDesk lang={lang} />;
 
   const wide = (size?.vw ?? 1200) >= 900;
-  const stop = STOPS[active];
+  const stop = stops[active];
   const focus = stop.kind === "piece" ? stop.piece : undefined;
 
   const goTo = (i: number) => {
@@ -195,14 +255,15 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
   return (
     <div ref={track} className="relative" style={{ height: `${(N - 1) * STEP_VH + 100}svh` }}>
       {/* "Work" in the header lands on the first object */}
-      <span id="explore" aria-hidden className="absolute left-0" style={{ top: `${STEP_VH}svh` }} />
+      <span id="explore" aria-hidden className="absolute start-0" style={{ top: `${STEP_VH}svh` }} />
 
       <div className="sticky top-0 h-svh w-full overflow-hidden">
         {/* warm light behind the desk */}
-        <div aria-hidden className="tour-light pointer-events-none absolute inset-0" />
+        <div aria-hidden className={`tour-light pointer-events-none absolute inset-0 ${rtl ? "-scale-x-100" : ""}`} />
 
-        {/* the camera */}
+        {/* the camera (the desk itself never mirrors) */}
         <motion.div
+          dir="ltr"
           className="absolute left-0 top-0 will-change-transform"
           style={{ width: size?.vw ?? "100vw", x: cam.x, y: cam.y, scale: cam.s, transformOrigin: "0 0", opacity: size ? 1 : 0 }}
         >
@@ -212,38 +273,32 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
         {/* HERO */}
         <motion.div
           style={{ opacity: heroOpacity, y: heroY }}
-          className={`tour-hero absolute z-20 flex flex-col gap-6 px-5 md:px-16 ${wide ? "inset-y-0 left-0 w-[46%] justify-center pb-10 pt-[110px]" : "inset-x-0 top-[128px]"} ${active === 0 ? "" : "pointer-events-none"}`}
+          className={`tour-hero absolute z-20 flex flex-col gap-6 px-5 md:px-16 ${wide ? "inset-y-0 start-0 w-[46%] justify-center pb-10 pt-[110px]" : "inset-x-0 top-[128px]"} ${active === 0 ? "" : "pointer-events-none"}`}
         >
-          <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">SAMUEL EDWARD — ALEXANDRIA, EG</p>
-          <Headline />
-          <p className="text-[19px] font-medium leading-[1.45] text-ink-soft md:text-[22px]">
-            Engineer by training.<br />Teacher by heart.<br />Builder by habit.
-          </p>
+          <HeroText lang={lang} />
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => goTo(1)} className="inline-flex h-[52px] items-center rounded-full bg-ink px-6 font-bold text-white hover:bg-denim">
-              Take the tour ↓
+              {c.tour}
             </button>
-            <Link href="/cv" className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-ink px-6 font-bold hover:bg-white">See my CV</Link>
+            <Link href="/cv" className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-ink px-6 font-bold hover:bg-white">{c.cv}</Link>
           </div>
         </motion.div>
 
         {/* scroll hint */}
-        <motion.p style={{ opacity: hintOpacity }} className={`pointer-events-none absolute bottom-6 z-20 -translate-x-1/2 font-mono text-[12px] font-semibold tracking-[2px] text-muted ${wide ? "left-[70%]" : "left-1/2"}`}>
-          <span className="tour-bounce inline-block">SCROLL TO EXPLORE ↓</span>
+        <motion.p style={{ opacity: hintOpacity }} className={`pointer-events-none absolute bottom-6 z-20 -translate-x-1/2 text-[12px] font-semibold text-muted ${rtl ? "" : "font-mono tracking-[2px]"} ${wide ? (rtl ? "left-[30%]" : "left-[70%]") : "left-1/2"}`}>
+          <span className="tour-bounce inline-block">{c.hint}</span>
         </motion.p>
 
         {/* paper wash behind the text, so it never sits on a busy blur */}
         <div
           aria-hidden
-          className={`pointer-events-none absolute z-10 transition-opacity duration-500 ${stop.kind === "piece" ? "opacity-100" : "opacity-0"} ${wide ? "inset-y-0 left-0 w-[58%] bg-gradient-to-r from-paper from-40% via-paper/80 via-70% to-transparent" : "inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-paper from-50% via-paper/80 via-75% to-transparent"}`}
+          className={`pointer-events-none absolute z-10 transition-opacity duration-500 ${stop.kind === "piece" ? "opacity-100" : "opacity-0"} ${wide ? `inset-y-0 start-0 w-[58%] ${rtl ? "bg-gradient-to-l" : "bg-gradient-to-r"} from-paper from-40% via-paper/80 via-70% to-transparent` : "inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-paper from-50% via-paper/80 via-75% to-transparent"}`}
         />
 
         {/* PANELS */}
-        <div
-          className={`absolute z-20 ${wide ? "left-0 top-1/2 w-[44%] -translate-y-1/2 pl-16 pr-6" : "inset-x-0 bottom-0 px-5 pb-8"}`}
-        >
+        <div className={`absolute z-20 ${wide ? "start-0 top-1/2 w-[44%] -translate-y-1/2 ps-16 pe-6" : "inset-x-0 bottom-0 px-5 pb-8"}`}>
           <AnimatePresence mode="wait">
-            {stop.kind === "piece" && <Panel key={stop.piece} stop={stop} wide={wide} count={stop.slug ? counts[stop.slug] ?? 0 : undefined} />}
+            {stop.kind === "piece" && <Panel key={stop.piece} stop={stop} wide={wide} lang={lang} count={stop.slug ? counts[stop.slug] ?? 0 : undefined} />}
           </AnimatePresence>
         </div>
 
@@ -252,20 +307,20 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
           style={{ opacity: outroOpacity }}
           className={`absolute inset-x-0 top-[9vh] z-20 flex flex-col items-center gap-5 px-5 text-center ${stop.kind === "outro" ? "" : "pointer-events-none"}`}
         >
-          <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">THAT&apos;S THE DESK</p>
-          <h2 className="font-display text-[40px] font-extrabold leading-none tracking-[-1.5px] md:text-[64px] md:tracking-[-2.5px]">
-            Let&apos;s make something <span className="text-denim">simple.</span>
+          <p className={`text-denim ${rtl ? "text-[15px] font-bold" : "font-mono text-[13px] font-semibold tracking-[1.5px]"}`}>{c.outroEyebrow}</p>
+          <h2 className={rtl ? "text-[40px] font-extrabold leading-[1.3] md:text-[60px]" : "font-display text-[40px] font-extrabold leading-none tracking-[-1.5px] md:text-[64px] md:tracking-[-2.5px]"}>
+            {c.outroA}<span className="text-denim">{c.outroB}</span>
           </h2>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/cv" className="inline-flex h-[52px] items-center rounded-full bg-denim px-6 font-bold text-white hover:bg-ink">Hire Sam →</Link>
-            <a href="mailto:samueledward.sea@gmail.com" className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-ink bg-paper px-6 font-bold hover:bg-white">Say hello</a>
-            <button type="button" onClick={() => goTo(0)} className="inline-flex h-[52px] items-center rounded-full px-4 font-bold text-denim hover:text-ink">Back to top ↑</button>
+            <Link href="/cv" className="inline-flex h-[52px] items-center rounded-full bg-denim px-6 font-bold text-white hover:bg-ink">{c.hire}</Link>
+            <a href="mailto:samueledward.sea@gmail.com" className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-ink bg-paper px-6 font-bold hover:bg-white">{c.hello}</a>
+            <button type="button" onClick={() => goTo(0)} className="inline-flex h-[52px] items-center rounded-full px-4 font-bold text-denim hover:text-ink">{c.top}</button>
           </div>
         </motion.div>
 
         {/* PROGRESS RAIL */}
-        <nav aria-label="Tour stops" className={`absolute z-30 flex gap-2.5 ${wide ? "right-6 top-1/2 -translate-y-1/2 flex-col" : "left-1/2 top-[84px] -translate-x-1/2"} ${active === 0 || active === N - 1 ? "pointer-events-none opacity-0" : "opacity-100"} transition-opacity duration-500`}>
-          {STOPS.map((s, i) =>
+        <nav aria-label={c.rail} className={`absolute z-30 flex gap-2.5 ${wide ? "end-6 top-1/2 -translate-y-1/2 flex-col" : "left-1/2 top-[84px] -translate-x-1/2"} ${active === 0 || active === N - 1 ? "pointer-events-none opacity-0" : "opacity-100"} transition-opacity duration-500`}>
+          {stops.map((s, i) =>
             s.kind === "piece" ? (
               <button
                 key={i}
@@ -277,8 +332,8 @@ export function DeskTour({ counts }: { counts: Record<string, number> }) {
               >
                 <span className={`block rounded-full transition-all duration-300 ${i === active ? "h-3 w-3 bg-lamp" : "h-2 w-2 bg-ink/25 group-hover:bg-ink/60"}`} />
                 {wide && (
-                  <span className="pointer-events-none absolute right-6 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
-                    {s.title.toUpperCase()}
+                  <span className={`pointer-events-none absolute end-6 whitespace-nowrap rounded-full bg-ink px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100 ${rtl ? "" : "font-mono"}`}>
+                    {rtl ? s.title : s.title.toUpperCase()}
                   </span>
                 )}
               </button>

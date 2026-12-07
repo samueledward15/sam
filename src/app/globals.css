@@ -210,3 +210,14 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 .cm .cm-stat { display: inline-flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 500; }
 .cm .cm-stat b { font: 800 30px/1 var(--cm-brand), system-ui, sans-serif; color: #8FD13A; }
 .cm a:focus-visible { outline: 3px solid #7BB526; outline-offset: 3px; }
+
+/* Inner-page title block: white drawing sheet with a faint blueprint grid (one look for every section) */
+.section-head {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgb(47 93 143 / .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(47 93 143 / .09) 1px, transparent 1px),
+    linear-gradient(rgb(47 93 143 / .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(47 93 143 / .045) 1px, transparent 1px);
+  background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+}

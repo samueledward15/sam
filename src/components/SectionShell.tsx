@@ -6,8 +6,8 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 
 // Blueprint "title block" frame shared by every inner page.
-export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, lang, back = { href: "/#explore", label: "BACK TO THE DESK" }, children }: {
-  part: string; title: string; kicker: string; tint?: string; piece?: string;
+export function SectionShell({ part, title, kicker, piece, lang, back = { href: "/#explore", label: "BACK TO THE DESK" }, children }: {
+  part: string; title: string; kicker: string; tint?: string; piece?: string; // tint kept for old callers, no longer drawn
   back?: { href: string; label: string }; lang?: string; children: React.ReactNode;
 }) {
   return (
@@ -16,9 +16,9 @@ export function SectionShell({ part, title, kicker, tint = "#DCE8F5", piece, lan
       <main className="px-5 pb-16 md:px-16">
         <Link href={back.href} className="font-mono text-[13px] font-semibold text-denim hover:text-ink">← {back.label}</Link>
         <div className="mt-6 overflow-hidden rounded-[30px] border-[1.5px] border-ink bg-white">
-          <div className="flex items-end justify-between gap-6 p-8 md:p-12" style={{ background: tint }}>
+          <div className="section-head flex items-end justify-between gap-6 border-b-[1.5px] border-ink p-8 md:p-12">
             <div className="flex flex-col gap-3">
-              <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">PART {part} — {kicker.toUpperCase()}</p>
+              <p className="font-mono text-[13px] font-semibold tracking-[1.5px] text-denim">{part === "—" ? "" : `PART ${part} — `}{kicker.toUpperCase()}</p>
               <h1 lang={lang} dir={lang === "ar" ? "rtl" : undefined} className="font-display text-[44px] font-extrabold leading-none tracking-[-1.5px] md:text-[72px] md:tracking-[-2.5px]">{title}</h1>
             </div>
             {piece && (
