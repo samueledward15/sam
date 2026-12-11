@@ -4,7 +4,7 @@ import Link from "next/link";
 export function Footer({ lang = "en" }: { lang?: "en" | "ar" }) {
   const ar = lang === "ar";
   const links = [
-    { href: "mailto:samueledward.sea@gmail.com", label: ar ? "إيميل" : "Email" },
+    { href: "mailto:samuel@samueledward.com", label: "samuel@samueledward.com", dir: "ltr" },
     { href: "https://www.linkedin.com/in/samueledward/", label: "LinkedIn", external: true },
     { href: "/cv", label: ar ? "السيرة الذاتية" : "CV" },
     { href: ar ? "/" : "/ar", label: ar ? "English" : "العربية", lang: ar ? "en" : "ar" },
@@ -22,7 +22,7 @@ export function Footer({ lang = "en" }: { lang?: "en" | "ar" }) {
         </div>
         <nav aria-label={ar ? "تواصل" : "Contact"} className="flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
           {links.map((l) => (
-            <a key={l.href} href={l.href} lang={l.lang} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-denim">
+            <a key={l.href} href={l.href} lang={l.lang} dir={l.dir} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="hover:text-denim">
               {l.label}
             </a>
           ))}

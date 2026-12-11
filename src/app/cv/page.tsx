@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { certificates } from "@/content/certificates";
 
 export const metadata: Metadata = { title: "CV", description: "Samuel Edward — Mechanical Engineer, Engineering Educator & Technical Trainer." };
 
@@ -71,7 +72,7 @@ export default function CV() {
         <h1 className="font-display text-[48px] font-extrabold leading-none tracking-[-1.5px]">Samuel Edward</h1>
         <p className="text-[19px] text-ink-soft">Mechanical Engineer · Engineering Educator & Technical Trainer · Alexandria, Egypt</p>
         <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-          <a href="mailto:samueledward.sea@gmail.com" className="font-semibold text-denim underline-offset-4 hover:underline">samueledward.sea@gmail.com</a>
+          <a href="mailto:samuel@samueledward.com" className="font-semibold text-denim underline-offset-4 hover:underline">samuel@samueledward.com</a>
           <a href="https://www.linkedin.com/in/samueledward/" className="font-semibold text-denim underline-offset-4 hover:underline">LinkedIn</a>
         </p>
         <p className="mt-2 max-w-[68ch] text-[16px] leading-relaxed text-ink-soft">
@@ -96,11 +97,28 @@ export default function CV() {
           <dd className="text-ink-soft">Advanced: Automation Studio, FESTO · Intermediate: COMSOL Multiphysics, MATLAB & Simulink, AutoCAD, SOLIDWORKS</dd>
           <dt className="font-bold">Can teach</dt>
           <dd className="text-ink-soft">Fluid Mechanics, Fluid Power, Thermodynamics, Heat Transfer, Mechanical Design, Engineering Drawing, IC Engines, Vibrations, Automatic Control</dd>
-          <dt className="font-bold">Certifications</dt>
-          <dd className="text-ink-soft">Train the Trainers · Hydraulics & Pneumatics (Net3lem) · MathWorks Onramps · SKF bearings & lubrication · Perkins engine operation · Project Management</dd>
           <dt className="font-bold">Languages</dt>
           <dd className="text-ink-soft">Arabic (native) · English B2 (British Council EnglishScore) · German A1</dd>
         </dl>
+      </section>
+
+      <section id="certificates" className="scroll-mt-6 border-t-[1.5px] border-ink py-8">
+        <h2 className="mb-5 font-mono text-[13px] font-semibold tracking-[1.5px] text-muted">CERTIFICATES</h2>
+        <div className="grid gap-6 md:grid-cols-2">
+          {certificates.map((g) => (
+            <div key={g.title} className="rounded-[22px] border-[1.5px] border-ink/15 bg-white/60 p-5">
+              <h3 className="mb-3 font-display text-[20px] font-extrabold">{g.title}</h3>
+              <ul className="flex flex-col gap-2.5">
+                {g.certs.map((c) => (
+                  <li key={c.name} className="flex flex-col">
+                    <span className="text-[15px] font-semibold leading-snug">{c.name}</span>
+                    <span className="font-mono text-[12px] text-muted">{[c.issuer, c.year].filter(Boolean).join(" · ")}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
       </section>
     </main>
   );

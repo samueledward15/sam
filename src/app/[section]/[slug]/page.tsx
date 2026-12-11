@@ -68,11 +68,14 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
               ))}
             </dl>
           )}
-          {item.links?.map((l) => (
-            <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center rounded-full bg-denim px-5 font-bold text-white hover:bg-ink">
-              {l.label} ↗
-            </a>
-          ))}
+          {item.links?.map((l) => {
+            const inside = l.url.startsWith("/"); // links inside the site open in place
+            return (
+              <a key={l.url} href={l.url} {...(inside ? {} : { target: "_blank", rel: "noopener noreferrer" })} className="inline-flex h-11 items-center justify-center rounded-full bg-denim px-5 font-bold text-white hover:bg-ink">
+                {l.label} {inside ? "→" : "↗"}
+              </a>
+            );
+          })}
         </aside>
       </div>
     </SectionShell>

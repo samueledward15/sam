@@ -221,3 +221,7 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
     linear-gradient(90deg, rgb(47 93 143 / .045) 1px, transparent 1px);
   background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-bounce { animation: none; }
+}

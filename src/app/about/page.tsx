@@ -92,7 +92,7 @@ export default function About() {
             <p className="mt-2 text-white/75">Engineering roles, teaching, or a project you want built.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href="mailto:samueledward.sea@gmail.com" className="inline-flex h-[52px] items-center rounded-full bg-lamp px-6 font-bold text-ink hover:bg-white">Email me</a>
+            <a href="mailto:samuel@samueledward.com" className="inline-flex h-[52px] items-center rounded-full bg-lamp px-6 font-bold text-ink hover:bg-white">Email me</a>
             <Link href="/cv" className="inline-flex h-[52px] items-center rounded-full border-[1.5px] border-white px-6 font-bold hover:bg-white hover:text-ink">CV</Link>
           </div>
         </section>

@@ -9,7 +9,7 @@ Samuel Edward's portfolio — *I make hard things simple.*
 
 ## Adding content
 
-One file per item: `content/<section>/<slug>.mdx` (section = engineering, content, siraj, apps, finance, teaching, history, ideas).
+One file per item: `content/<section>/<slug>.mdx` (section = engineering, content, siraj, apps, finance, teaching, research, ideas).
 
 ```yaml
 ---

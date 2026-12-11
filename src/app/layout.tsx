@@ -9,7 +9,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 const alexandria = Alexandria({ variable: "--font-alexandria", subsets: ["arabic", "latin"], weight: ["500", "700", "800"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sam-one-murex.vercel.app"),
+  metadataBase: new URL("https://samueledward.com"),
   title: { default: "Sam — I make hard things simple.", template: "%s · Sam" },
   description: "Samuel Edward — engineer by training, teacher by heart, builder by habit.",
   openGraph: { type: "website", siteName: "Sam", locale: "en_US" },

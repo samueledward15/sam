@@ -26,7 +26,7 @@ const pieces: Piece[] = [
   { id: "sam", src: sam, x: 840, bottom: 2080, w: 900, z: 3, depth: 8, href: "/about", label: "About Sam", delay: 0.05, className: "desk-sam" },
   { id: "mic", src: mic, x: 712, bottom: 1192, w: 157, z: 6, depth: 12, href: "/content", label: "Content", delay: 0.35 },
   { id: "blueprint", src: blueprint, x: 150, bottom: 1300, w: 540, z: 7, depth: 13, href: "/engineering", label: "Engineering", delay: 0.3 },
-  { id: "books", src: books, x: 890, bottom: 1292, w: 330, z: 7, depth: 13, href: "/history", label: "Church History", delay: 0.4 },
+  { id: "books", src: books, x: 890, bottom: 1292, w: 330, z: 7, depth: 13, href: "/research", label: "Research", delay: 0.4 },
   { id: "laptop", src: laptop, x: 1610, bottom: 1258, w: 620, z: 6, depth: 13, href: "/apps", label: "Apps", delay: 0.5 },
   { id: "lamp", src: lamp, x: 1345, bottom: 1282, w: 230, z: 8, depth: 14, href: "/siraj", label: "Siraj", delay: 0.45 },
   { id: "jar", src: jar, x: 2150, bottom: 1284, w: 156, z: 8, depth: 14, href: "/finance", label: "Finance", delay: 0.55 },
