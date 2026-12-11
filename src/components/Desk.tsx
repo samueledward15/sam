@@ -54,7 +54,9 @@ function Label({ text }: { text: string }) {
   );
 }
 
-export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean }) {
+// onPick: when set (phones), tapping an object calls it instead of opening the section.
+// morph: the objects fly into their section page; off while two desks are on the page (before the width is known).
+export function Desk({ focus, fade = true, onPick, morph = true }: { focus?: string; fade?: boolean; onPick?: (id: string) => void; morph?: boolean }) {
   const stage = useRef<HTMLDivElement>(null);
 
   // Mouse parallax: the stage exposes --px/--py in [-1, 1]; each piece moves by its depth.
@@ -64,6 +66,11 @@ export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean })
     const r = el.getBoundingClientRect();
     el.style.setProperty("--px", (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
     el.style.setProperty("--py", (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+  };
+  const pick = (id: string) => (e: React.MouseEvent) => {
+    if (!onPick) return;
+    e.preventDefault();
+    onPick(id);
   };
   const onLeave = () => {
     stage.current?.style.setProperty("--px", "0");
@@ -84,6 +91,7 @@ export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean })
       <Link
         href="/ideas"
         aria-label="Ideas"
+        onClick={pick("bulb")}
         className={`desk-piece desk-bulb absolute ${focus === "bulb" ? "is-focus" : ""}`}
         style={{ left: pct(BULB.x, SW), top: 0, width: pct(BULB.w, SW), height: pct(BULB.h, SH), zIndex: 2, ["--d" as string]: 3, ["--delay" as string]: "0.6s" }}
       >
@@ -92,7 +100,7 @@ export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean })
         <span className="desk-cord absolute left-1/2 top-0 w-[10.7%] -translate-x-1/2 rounded-full bg-[#303133]" style={{ height: "62%" }} />
         <span className="desk-lift absolute bottom-0 left-0 w-full">
           <Label text="Ideas" />
-          <ViewTransition name="piece-bulb" share="morph" default="none">
+          <ViewTransition name={morph ? "piece-bulb" : undefined} share="morph" default="none">
             <Image src={bulb} alt="" sizes="(max-width: 900px) 40vw, 16vw" priority className="block h-auto w-full" />
           </ViewTransition>
         </span>
@@ -113,10 +121,10 @@ export function Desk({ focus, fade = true }: { focus?: string; fade?: boolean })
           ["--d" as string]: p.depth, ["--delay" as string]: `${p.delay}s`,
         };
         return (
-          <Link key={p.id} href={p.href} aria-label={p.label} className={`desk-piece absolute ${p.className ?? ""} ${focus === p.id ? "is-focus" : ""}`} style={style}>
+          <Link key={p.id} href={p.href} aria-label={p.label} onClick={pick(p.id)} className={`desk-piece absolute ${p.className ?? ""} ${focus === p.id ? "is-focus" : ""}`} style={style}>
             <span className="desk-lift relative block">
               <Label text={p.label} />
-              <ViewTransition name={`piece-${p.id}`} share="morph" default="none">
+              <ViewTransition name={morph ? `piece-${p.id}` : undefined} share="morph" default="none">
                 <Image src={p.src} alt="" sizes={p.id === "sam" ? "(max-width: 900px) 90vw, 45vw" : "(max-width: 900px) 60vw, 34vw"} priority className="block h-auto w-full" />
               </ViewTransition>
             </span>

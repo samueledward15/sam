@@ -8,11 +8,12 @@ import {
 import { Desk, SH, SW, focusOf } from "./Desk";
 import { Headline } from "./Headline";
 import { sections } from "@/content/sections";
+import { MobileDesk } from "./MobileDesk";
 
 // The desk tour: the page scrolls, the desk stays, and a camera moves from object to object.
 // Stop 0 is the hero, then one stop per object, then the whole desk again with the call to action.
 
-type Stop =
+export type Stop =
   | { kind: "hero" }
   | { kind: "piece"; piece: string; href: string; part: string; object: string; title: string; line: string; cta: string; slug?: string }
   | { kind: "outro" };
@@ -22,9 +23,9 @@ const SECTION_ORDER: [string, string][] = [
   ["lamp", "siraj"], ["laptop", "apps"], ["jar", "finance"], ["bulb", "ideas"],
 ];
 
-type Lang = "en" | "ar";
+export type Lang = "en" | "ar";
 
-const COPY = {
+export const COPY = {
   en: {
     eyebrow: "SAMUEL EDWARD — ALEXANDRIA, EG",
     sub: ["Engineer by training.", "Teacher by heart.", "Builder by habit."],
@@ -34,7 +35,7 @@ const COPY = {
     part: (p: string, o: string) => `PART ${p} — ${o.toUpperCase()}`,
     count: (n: number) => (n > 0 ? `${n} ${n === 1 ? "PIECE" : "PIECES"} OF WORK` : "BEING DRAWN — COMING SOON"),
     outroEyebrow: "THAT'S THE DESK", outroA: "Let's make something ", outroB: "simple.",
-    hire: "Hire Sam →", hello: "Say hello", top: "Back to top ↑", rail: "Tour stops", prev: "Previous stop", next: "Next stop",
+    hire: "Hire Sam →", hello: "Say hello", top: "Back to top ↑", rail: "Tour stops", prev: "Previous stop", next: "Next stop", onDesk: "ON THE DESK", tap: "TAP ANYTHING ON THE DESK", swipe: "Swipe →",
   },
   ar: {
     eyebrow: "صموئيل إدوارد — إسكندرية",
@@ -45,11 +46,11 @@ const COPY = {
     part: (p: string, o: string) => `الجزء ${p} — ${o}`,
     count: (n: number) => (n === 0 ? "لسه بنرسمه — قريبًا" : n === 1 ? "مشروع واحد" : n === 2 ? "مشروعين" : `${n} مشاريع`),
     outroEyebrow: "ده المكتب", outroA: "يلا نعمل حاجة ", outroB: "بسيطة.",
-    hire: "اشتغل معايا ←", hello: "قول أهلًا", top: "ارجع لفوق ↑", rail: "محطات الجولة", prev: "المحطة اللي فاتت", next: "المحطة الجاية",
+    hire: "اشتغل معايا ←", hello: "قول أهلًا", top: "ارجع لفوق ↑", rail: "محطات الجولة", prev: "المحطة اللي فاتت", next: "المحطة الجاية", onDesk: "على المكتب", tap: "دوس على أي حاجة على المكتب", swipe: "← اسحب",
   },
 };
 
-function stopsFor(lang: Lang): Stop[] {
+export function stopsFor(lang: Lang): Stop[] {
   const c = COPY[lang];
   return [
     { kind: "hero" },
@@ -161,7 +162,7 @@ function Panel({ stop, count, wide, lang, still, step }: { stop: Extract<Stop, {
   );
 }
 
-function HeroText({ lang }: { lang: Lang }) {
+export function HeroText({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   if (lang === "ar") {
     return (
@@ -185,7 +186,26 @@ function HeroText({ lang }: { lang: Lang }) {
   );
 }
 
+// Wide screens get the scroll tour; phones get the swipe deck. Until the width is known (server render),
+// both are in the page and CSS shows the right one, so nothing jumps or mismatches on hydration.
 export function DeskTour({ counts, lang = "en" }: { counts: Record<string, number>; lang?: Lang }) {
+  const [wide, setWide] = useState<boolean | null>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return (
+    <>
+      {wide !== false && <div className="max-[899px]:hidden"><ScrollTour counts={counts} lang={lang} morph={wide !== null} /></div>}
+      {wide !== true && <div className="min-[900px]:hidden"><MobileDesk counts={counts} lang={lang} morph={wide !== null} /></div>}
+    </>
+  );
+}
+
+function ScrollTour({ counts, lang = "en", morph }: { counts: Record<string, number>; lang?: Lang; morph: boolean }) {
   const c = COPY[lang];
   const rtl = lang === "ar";
   const stops = useMemo(() => stopsFor(lang), [lang]);
@@ -215,7 +235,7 @@ export function DeskTour({ counts, lang = "en" }: { counts: Record<string, numbe
   const hintOpacity = useTransform(t, [0, 0.15], [1, 0]);
 
   // Reduced motion: the same tour, but the camera cuts from stop to stop with a short fade instead of flying.
-  const still = !!reduce;
+  const still = !!reduce && size !== null; // decided after mount, so the server HTML always matches
   const wide = (size?.vw ?? 1200) >= 900;
   const stop = stops[active];
   const focus = stop.kind === "piece" ? stop.piece : undefined;
@@ -251,7 +271,7 @@ export function DeskTour({ counts, lang = "en" }: { counts: Record<string, numbe
               className="absolute left-0 top-0"
               style={{ width: size?.vw ?? "100vw", transform: `translate(${cams[active].x}px, ${cams[active].y}px) scale(${cams[active].s})`, transformOrigin: "0 0" }}
             >
-              <Desk focus={focus} fade={stop.kind !== "piece"} />
+              <Desk focus={focus} fade={stop.kind !== "piece"} morph={morph} />
             </motion.div>
           </AnimatePresence>
         ) : (
@@ -260,7 +280,7 @@ export function DeskTour({ counts, lang = "en" }: { counts: Record<string, numbe
             className="absolute left-0 top-0 will-change-transform"
             style={{ width: size?.vw ?? "100vw", x: cam.x, y: cam.y, scale: cam.s, transformOrigin: "0 0", opacity: size ? 1 : 0 }}
           >
-            <Desk focus={focus} fade={stop.kind !== "piece"} />
+            <Desk focus={focus} fade={stop.kind !== "piece"} morph={morph} />
           </motion.div>
         )}
 
