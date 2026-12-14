@@ -5,7 +5,7 @@ import { SocialIcons, type Social } from "./SocialIcons";
 import { comntCatalog, HUB, type ComntItem } from "@/lib/comnt";
 
 // Comnt Academy, drawn in its own system: paper page, navy ink, mint accent,
-// flat shapes with a 3px navy outline, no gradients, no shadows. Dr. Mint is the guide.
+// flat shapes with a 3px navy outline, no gradients, no shadows. The mint-leaf comment mark is the face.
 const poster = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "--cm-poster" });
 const brand = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], weight: ["700", "800"], variable: "--cm-brand" });
 const bodyEn = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--cm-body" });
@@ -14,6 +14,14 @@ const bodyAr = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "500"
 const NAVY = "#22375C";
 const BG: Record<string, string> = { sky: "#AECBEA", mint: "#7BB526", salmon: "#EF8575", navy: "#22375C", cream: "#F3EAD7" };
 const SOCIAL_ORDER: Social[] = ["youtube", "facebook", "instagram", "tiktok"];
+// Official accounts (from linktr.ee/comnt.academy); the hub catalog's own contact links win when filled.
+const SOCIAL_FALLBACK: Record<Social, string> = {
+  youtube: "https://youtube.com/@comnt.academy",
+  facebook: "https://facebook.com/comnt.academy",
+  instagram: "https://instagram.com/comnt.academy",
+  tiktok: "https://tiktok.com/@comnt.academy",
+  pinterest: "",
+};
 
 // Totals across the live apps, by kind (lessons, labs, games).
 function totals(items: ComntItem[]) {
@@ -58,7 +66,7 @@ export async function ComntPage() {
   const cat = await comntCatalog();
   const { apps, kinds } = totals(cat.items);
   const items = [...cat.items].sort((a, b) => (a.status === b.status ? 0 : a.status === "live" ? -1 : 1));
-  const socials = Object.fromEntries(SOCIAL_ORDER.map((k) => [k, cat.contact?.[k] ?? ""])) as Record<Social, string>;
+  const socials = Object.fromEntries(SOCIAL_ORDER.map((k) => [k, cat.contact?.[k] || SOCIAL_FALLBACK[k]])) as Record<Social, string>;
 
   return (
     <div lang="ar" dir="rtl" className={`${poster.variable} ${brand.variable} ${bodyEn.variable} ${bodyAr.variable} cm`}>
@@ -78,7 +86,7 @@ export async function ComntPage() {
             </div>
             <SocialIcons links={socials} size={46} className="justify-center md:justify-start" itemClassName="border-[3px] bg-white text-[#22375C] hover:bg-[#7BB526]" itemStyle={{ borderColor: NAVY }} />
           </div>
-          <img src="/brands/comnt/mint-wave.svg" alt="دكتور مينت، المرشد بتاع Comnt، بيسلّم" className="mx-auto h-[220px] w-auto md:h-[380px]" />
+          <img src="/brands/comnt/mark.svg" alt="شعار كومنت: ورقة نعناع على شكل كومنت" className="mx-auto h-[220px] w-auto md:h-[380px]" />
         </div>
       </section>
 
@@ -107,7 +115,7 @@ export async function ComntPage() {
       {/* HOW WE TEACH */}
       <section className="px-5 pb-14 md:px-16">
         <div className="mx-auto grid max-w-[1100px] items-center gap-8 rounded-[40px] border-[3px] bg-[#F0F7E1] p-6 md:grid-cols-[220px_1fr] md:p-10" style={{ borderColor: NAVY }}>
-          <img src="/brands/comnt/mint-explain.svg" alt="دكتور مينت بيشرح" className="mx-auto h-[240px] w-auto" />
+          <img src="/brands/comnt/mark.svg" alt="" className="mx-auto h-[170px] w-auto" />
           <div>
             <span className="cm-eyebrow">إزاي بنشرح</span>
             <h2 className="cm-poster mt-1 text-[32px] leading-[1.2] md:text-[40px]">الواضح الأول، والشاطر بعدين</h2>
@@ -135,7 +143,7 @@ export async function ComntPage() {
             <h3 className="cm-brand text-[26px] font-extrabold leading-[1.25]">كل التطبيقات في مكان واحد</h3>
             <p className="mt-1.5 text-[16px]">مفضلتك، وآخر حاجة فتحتها، وتشتغل من غير نت كمان.</p>
           </div>
-          <img src="/brands/comnt/mint-wow.svg" alt="" className="mx-auto h-[120px] w-auto" />
+          <img src="/brands/comnt/mark.svg" alt="" className="mx-auto h-[96px] w-auto" />
           <a href={HUB} target="_blank" rel="noopener noreferrer" className="cm-btn cm-btn-navy">comnt-academy ←</a>
         </div>
       </section>

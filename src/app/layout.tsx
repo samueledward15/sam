@@ -40,6 +40,8 @@ const jsonLd = {
         "https://linktr.ee/z_youtubian",
         "https://www.instagram.com/sirajcoptic",
         "https://linktr.ee/sirajcoptic",
+        "https://linktr.ee/comnt.academy",
+        "https://www.youtube.com/@comnt.academy",
         "https://github.com/samueledward15",
       ],
     },

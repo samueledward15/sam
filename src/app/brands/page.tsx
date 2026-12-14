@@ -19,7 +19,7 @@ const BRANDS = [
   {
     href: "/teaching/comnt-academy", name: "Comnt Academy", nameAr: "كومنت", kind: "Interactive lessons",
     line: "Science in Egyptian Arabic that moves in front of you: lessons, virtual labs and games.",
-    img: "/brands/comnt/mint-wave.svg", bg: "#7BB526", fg: "#22375C", art: "#FFFBF3",
+    img: "/brands/comnt/mark.svg", bg: "#7BB526", fg: "#22375C", art: "#FFFBF3",
   },
 ];
 
