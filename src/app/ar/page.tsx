@@ -6,10 +6,9 @@ import { sections } from "@/content/sections";
 import { getItems } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "سام — بخلّي الصعب بسيط.",
+  title: { absolute: "صموئيل إدوارد — بخلّي الصعب بسيط." },
   description: "صموئيل إدوارد — مهندس بالدراسة، مدرّس بالقلب، بنّاء بالعادة.",
-  alternates: { languages: { en: "/", ar: "/ar" } },
-};
+  alternates: { canonical: "/ar", languages: { en: "/", ar: "/ar", "x-default": "/" } },};
 
 // Arabic home: the same desk tour, mirrored and in Egyptian Arabic.
 export default function ArabicHome() {
