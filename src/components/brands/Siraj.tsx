@@ -24,7 +24,7 @@ const LINKS = {
   interest: "https://forms.gle/srT24DjZhuX558Us5",
   intro: "https://www.instagram.com/p/DfCO3JgFHGB/",
   dm: "https://ig.me/m/sirajcoptic",
-  siou: "https://siou.vercel.app",
+  siou: "https://siou.samueledward.com",
   linktree: "https://linktr.ee/sirajcoptic",
 };
 

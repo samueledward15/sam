@@ -14,7 +14,7 @@ export type ComntCatalog = {
   items: ComntItem[];
 };
 
-export const HUB = "https://comnt-academy.vercel.app/";
+export const HUB = "https://comnt.samueledward.com/";
 
 // The hub's own catalog, re-read every few hours: a new app added to Comnt Academy
 // shows up here on its own. The bundled snapshot is the fallback.
