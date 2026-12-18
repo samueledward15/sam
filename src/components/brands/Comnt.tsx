@@ -86,7 +86,11 @@ export async function ComntPage() {
             </div>
             <SocialIcons links={socials} size={46} className="justify-center md:justify-start" itemClassName="border-[3px] bg-white text-[#22375C] hover:bg-[#7BB526]" itemStyle={{ borderColor: NAVY }} />
           </div>
-          <img src="/brands/comnt/mark.svg" alt="شعار كومنت: ورقة نعناع على شكل كومنت" className="mx-auto h-[220px] w-auto md:h-[380px]" />
+          {/* Dr. Mint, the academy's teacher, waves the visitor in next to the CTA */}
+          <figure className="cm-mint mx-auto flex flex-col items-center">
+            <figcaption className="cm-bubble">أهلًا! أنا دكتور نعناع، يلا نتعلم</figcaption>
+            <img src="/brands/comnt/dr-mint-wave.svg" alt="دكتور نعناع بيسلّم عليك" width={550} height={632} className="h-[230px] w-auto md:h-[360px]" />
+          </figure>
         </div>
       </section>
 

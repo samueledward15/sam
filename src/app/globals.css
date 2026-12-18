@@ -209,6 +209,19 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 .cm .cm-btn-navy { background: #22375C; color: #fff; }
 .cm .cm-stat { display: inline-flex; align-items: baseline; gap: 8px; font-size: 16px; font-weight: 500; }
 .cm .cm-stat b { font: 800 30px/1 var(--cm-brand), system-ui, sans-serif; color: #8FD13A; }
+/* Dr. Mint's speech bubble: flat white, navy outline, tail pointing down to him */
+.cm .cm-bubble {
+  position: relative; margin-bottom: 14px; padding: 10px 18px; border-radius: 22px; border: 3px solid #22375C; background: #fff;
+  font: 800 16px/1.35 var(--cm-brand), system-ui, sans-serif; text-align: center; max-width: 240px;
+}
+.cm .cm-bubble::after {
+  content: ""; position: absolute; bottom: -11px; inset-inline-start: 50%; width: 18px; height: 18px; margin-inline-start: -9px;
+  background: #fff; border: solid #22375C; border-width: 0 3px 3px 0; transform: rotate(45deg); border-radius: 0 0 4px 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cm .cm-mint img { animation: cm-mint-bob 3.2s ease-in-out infinite; transform-origin: 50% 100%; }
+}
+@keyframes cm-mint-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .cm a:focus-visible { outline: 3px solid #7BB526; outline-offset: 3px; }
 
 /* Inner-page title block: white drawing sheet with a faint blueprint grid (one look for every section) */
