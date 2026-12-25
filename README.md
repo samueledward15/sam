@@ -13,7 +13,7 @@ One file per item: `content/<section>/<slug>.mdx` (section = engineering, conten
 
 ```yaml
 ---
-title: The Youtubian
+title: Z-Youtubian
 summary: One or two sentences for the card.
 kind: Channel            # Video, Photography, Design, App, Article…
 date: 2026-11            # optional

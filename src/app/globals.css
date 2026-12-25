@@ -131,18 +131,10 @@ a.desk-piece:focus-visible .desk-label { opacity: 1; }
 .zy .zy-display { font-family: var(--zy-display), system-ui, sans-serif; }
 .zy .zy-body { font-family: var(--zy-body), system-ui, sans-serif; }
 .zy .zy-punch { font-family: var(--zy-punch), system-ui, sans-serif; font-weight: 400; }
-.zy-plaid {
-  background-color: #B67D52;
-  background-image:
-    repeating-linear-gradient(0deg, rgb(90 56 41 / .55) 0 4px, transparent 4px 48px),
-    repeating-linear-gradient(90deg, rgb(90 56 41 / .55) 0 4px, transparent 4px 48px);
-}
-.zy-plaid-quiet {
-  background-color: #F6E7D3;
-  background-image:
-    repeating-linear-gradient(0deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px),
-    repeating-linear-gradient(90deg, rgb(182 125 82 / .22) 0 4px, transparent 4px 48px);
-}
+.zy-plaid { background: #B67D52 url("/brands/z-youtubian/tartan-cap.svg") 50% 0 / 280px; }
+.zy-plaid-quiet { background: #FFF6EC url("/brands/z-youtubian/tartan-cream.svg") 50% 0 / 280px; }
+.zy-tour { height: min(760px, 86svh); }
+@media (max-width: 767px) { .zy-tour { height: min(720px, 88svh); } }
 
 /* Siraj brand page — Papyrus theme of the Siraj design system */
 .sj { background: #f5ecdc; color: #2b1d14; }

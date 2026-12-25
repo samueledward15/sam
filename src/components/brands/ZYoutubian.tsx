@@ -11,6 +11,7 @@ const body = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "
 const punch = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "--zy-punch" });
 
 const CHANNEL = "https://www.youtube.com/@z-youtubian";
+const GUIDE = "https://youtubian.samueledward.com"; // the brand tour and guide, repo: youtubian
 const CHANNEL_ID = "UCnVt7X6c9jIvbGABnYbLgfA";
 const SOCIALS = {
   youtube: CHANNEL,
@@ -49,7 +50,7 @@ export async function ZYoutubianPage() {
         <div className="mx-auto grid max-w-[1200px] items-center gap-8 rounded-[28px] border-[3px] bg-[#FFF6EC] p-6 md:grid-cols-[1fr_360px] md:p-12" style={{ borderColor: outline, boxShadow: `8px 8px 0 ${outline}` }}>
           <div className="flex flex-col gap-5">
             <p className="zy-body text-[15px] font-bold text-[#C20A0F]">قناة ترشيحات · Recommendation channel</p>
-            <h1 className="zy-punch text-[72px] leading-[1.05] text-[#E30E0E] md:text-[112px]" style={{ WebkitTextStroke: `6px ${outline}`, paintOrder: "stroke fill", textShadow: `5px 5px 0 ${outline}` }}>اليوتيوبي</h1>
+            <h1 className="zy-punch text-[72px] leading-[1.05] text-[#E30E0E] md:text-[112px]">اليوتيوبي</h1>
             <p className="zy-display text-[30px] font-extrabold leading-tight text-[#2E0E07] md:text-[40px]">
               يوتيوبي <span className="relative isolate inline-block">مش<span className="absolute inset-x-0 bottom-1 -z-10 h-3 rounded-full bg-[#F5B731]" /></span> يوتيوبر.
             </p>
@@ -65,11 +66,29 @@ export async function ZYoutubianPage() {
               <a href="https://forms.gle/tjXNGU5RRNHiiT1t6" target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07] transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
                 اطلب ترشيح
               </a>
+              <a href="#tour" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07] transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
+                جولة مع المحقق ↓
+              </a>
             </div>
             <SocialIcons links={SOCIALS} size={46} className="pt-1" itemClassName="border-[3px] bg-[#FFF6EC] text-[#E30E0E] hover:bg-[#F5B731]" itemStyle={{ borderColor: outline, boxShadow: `3px 3px 0 ${outline}` }} />
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brands/z-youtubian/mascot-idle.svg" alt="اليوتيوبي: محقق أحمر بنظارة وقبعة كاروهات" className="mx-auto w-[240px] md:w-full" />
+          <img src="/brands/z-youtubian/mascot.webp" alt="اليوتيوبي: محقق أحمر بنظارة وقبعة كاروهات" className="mx-auto w-[240px] md:w-full" />
+        </div>
+      </section>
+
+      {/* THE TOUR: 12 scenes with the detective, live from the brand site */}
+      <section id="tour" className="scroll-mt-4 bg-[#FFF6EC] px-4 py-14 md:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 px-1">
+            <div>
+              <h2 className="zy-display text-[34px] font-extrabold text-[#2E0E07]">ادخل ملف القضية</h2>
+              <p className="zy-body mt-1 text-[17px] leading-relaxed text-[#5A3829]">جولة مع المحقق نفسه: دوس، اسحب، وغيّر الخلفية.</p>
+              <p dir="ltr" lang="en" className="zy-body text-right text-[14px] text-[#5A3829]">A tour with the detective. Tap EN for English.</p>
+            </div>
+            <a href={GUIDE} target="_blank" rel="noopener noreferrer" className="zy-display text-[18px] font-extrabold text-[#C20A0F] underline underline-offset-4">افتحها ملء الشاشة ←</a>
+          </div>
+          <iframe src={`${GUIDE}/?embed=1`} title="جولة هوية اليوتيوبي · Z-Youtubian tour" loading="lazy" allow="autoplay; clipboard-write; fullscreen" className="zy-tour block w-full rounded-[28px] border-[4px] bg-[#FFF6EC]" style={{ borderColor: outline, boxShadow: `0 9px 0 ${outline}` }} />
         </div>
       </section>
 
@@ -111,7 +130,7 @@ export async function ZYoutubianPage() {
                     {i === 0 && <span className="zy-display absolute right-3 top-3 rotate-[-6deg] rounded-md border-[3px] bg-[#F5B731] px-2 py-0.5 text-[15px] font-extrabold text-[#2E0E07]" style={{ borderColor: outline }}>الجديدة</span>}
                   </span>
                   <span className="block p-4">
-                    <span className="zy-body block text-[16px] font-bold leading-snug text-[#2E0E07]">{v.title}</span>
+                    <span className="zy-body block text-[16px] font-bold leading-snug text-[#2E0E07]">{v.title.replace(/(\s*#[^\s#]+)+\s*$/, "")}</span>
                     <span className="zy-body mt-2 block text-[13px] text-[#5A3829]">{date(v.published)}</span>
                   </span>
                 </a>
@@ -129,7 +148,7 @@ export async function ZYoutubianPage() {
             {[
               { t: "كورس محو الأمية المالية", d: "كورس كامل ببلاش، ونسخة Udemy جاية", href: "/finance/financial-literacy-course" },
               { t: "حاسبة «ليه لازم تستثمر؟»", d: "شوف فلوسك هتبقى كام بعد سنين", href: "/finance/investment-calculator" },
-              { t: "دليل الهوية البصرية", d: "الألوان والخطوط والماسكوت والحركة", href: "https://claude.ai/artifact/AVW236Q6scmrcvWMbuyq6h" },
+              { t: "دليل الهوية البصرية", d: "الألوان والماسكوت والباترنز، وكله بيتحمّل", href: `${GUIDE}/#home` },
             ].map((x) => (
               <li key={x.t}>
                 <a href={x.href} {...(x.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="block h-full rounded-[18px] border-[3px] bg-white p-5 transition-transform hover:-translate-y-1" style={{ borderColor: outline, boxShadow: sticker }}>
@@ -147,7 +166,7 @@ export async function ZYoutubianPage() {
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-6">
           <div>
             <h2 className="zy-display text-[34px] font-extrabold text-white">لاقيني في كل حتة</h2>
-            <p dir="ltr" lang="en" className="zy-body text-right text-[16px] text-white/90">@z-youtubian</p>
+            <p dir="ltr" lang="en" className="zy-body text-right text-[16px] text-white/90">YouTube @z-youtubian · Instagram &amp; TikTok @z_youtubian</p>
             <SocialIcons links={SOCIALS} size={52} className="mt-3" itemClassName="border-[3px] bg-[#FFF6EC] text-[#E30E0E] hover:bg-[#F5B731]" itemStyle={{ borderColor: outline, boxShadow: sticker }} />
           </div>
           <div className="flex flex-wrap gap-3">

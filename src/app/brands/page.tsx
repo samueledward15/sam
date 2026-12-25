@@ -9,7 +9,7 @@ const BRANDS = [
   {
     href: "/content/z-youtubian", name: "Z-Youtubian", nameAr: "اليوتيوبي", kind: "YouTube channel",
     line: "A detective who digs through YouTube and only reports back what's worth your time.",
-    img: "/brands/z-youtubian/mascot-idle.svg", bg: "#E30E0E", fg: "#FFF6EC", art: "#FFF6EC",
+    img: "/brands/z-youtubian/mascot.webp", bg: "#E30E0E", fg: "#FFF6EC", art: "#FFF6EC",
   },
   {
     href: "/siraj/siraj", name: "Siraj", nameAr: "سراج", kind: "Coptic youth brand",

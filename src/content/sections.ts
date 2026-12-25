@@ -14,7 +14,7 @@ export type Section = {
 
 export const sections: Section[] = [
   { slug: "engineering", part: "01", title: "Engineering", object: "Blueprint + ruler", blurb: "Water networks, site work, and AutoCAD driven by AI.", tint: "#DCE8F5", piece: "/desk/blueprint.webp", ar: { title: "الهندسة", object: "بلوبرنت ومسطرة", blurb: "شبكات مياه، وشغل موقع، و AutoCAD بيشتغل بالذكاء الاصطناعي." } },
-  { slug: "content", part: "02", title: "Content", object: "Microphone", blurb: "The Youtubian, videos, photography and editing.", tint: "#E4EFEA", piece: "/desk/mic.webp", ar: { title: "المحتوى", object: "مايك", blurb: "اليوتيوبي، والفيديو، والتصوير والمونتاج." } },
+  { slug: "content", part: "02", title: "Content", object: "Microphone", blurb: "Z-Youtubian, videos, photography and editing.", tint: "#E4EFEA", piece: "/desk/mic.webp", ar: { title: "المحتوى", object: "مايك", blurb: "اليوتيوبي، والفيديو، والتصوير والمونتاج." } },
   { slug: "siraj", part: "03", title: "Siraj", object: "Oil lamp", blurb: "Coptic Orthodox content, printables and apps for youth.", tint: "#FBE7C6", piece: "/desk/lamp.webp", ar: { title: "سراج", object: "سراج زيت", blurb: "محتوى قبطي أرثوذكسي، ومطبوعات وتطبيقات للشباب." } },
   { slug: "apps", part: "04", title: "Apps", object: "Laptop", blurb: "Samwill, the Clerical College study app, Siou and more.", tint: "#E3EAF2", piece: "/desk/laptop.webp", ar: { title: "التطبيقات", object: "لابتوب", blurb: "Samwill، وموقع مذاكرة الإكليريكية، وسيو، وغيرهم." } },
   { slug: "finance", part: "05", title: "Financial Literacy", object: "Coin jar", blurb: "A course to fix financial illiteracy in Egypt.", tint: "#F3E8CF", piece: "/desk/jar.webp", ar: { title: "الثقافة المالية", object: "حصالة", blurb: "كورس عشان نحل مشكلة الأمية المالية في مصر." } },
