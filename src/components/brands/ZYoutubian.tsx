@@ -56,7 +56,7 @@ export async function ZYoutubianPage() {
             </p>
             <p className="zy-body max-w-[46ch] text-[18px] leading-relaxed text-[#5A3829]">
               بقضّي ساعات على يوتيوب عشان أدوّرلك على أحسن الفيديوهات والشورتس والبلايليستات والقنوات اللي تستاهل وقتك.
-              كل أسبوع قضية جديدة: بندوّر، بنفحص، ونقولك ليه تتفرج.
+              قضايا جديدة على طول: بندوّر، بنفحص، ونقولك ليه تتفرج.
             </p>
             <p dir="ltr" lang="en" className="zy-display text-left text-[17px] font-semibold text-[#5A3829] md:text-right">Youtubian, not YouTuber — I dig through YouTube so you don&apos;t have to.</p>
             <div className="flex flex-wrap gap-3 pt-2">
