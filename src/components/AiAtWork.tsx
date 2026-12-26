@@ -28,7 +28,7 @@ const tools: Tool[] = [
     ],
   },
   {
-    id: "C", title: "Monthly P&L reader", kind: "Rules and arithmetic", img: "finance", demo: "/demos/hub.html#fin",
+    id: "C", title: "Monthly P&L reader", kind: "Rules and arithmetic", img: "finance-demo", demo: "/demos/hub.html#fin",
     alt: "The finance screen: revenue, cost and profit for a month, with the reasons for the change",
     rows: [
       ["Problem", "A monthly P&L workbook shows hundreds of lines, but not what changed or why."],
