@@ -11,6 +11,7 @@ import { ZYoutubianPage } from "@/components/brands/ZYoutubian";
 import { SirajPage } from "@/components/brands/Siraj";
 import { ComntPage } from "@/components/brands/Comnt";
 import { AiAtWork } from "@/components/AiAtWork";
+import { Veracare } from "@/components/Veracare";
 
 const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage, siraj: SirajPage, comnt: ComntPage };
 
@@ -32,6 +33,7 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
   if (!s || !item) notFound();
 
   if (item.layout === "ai-at-work") return <AiAtWork />;
+  if (item.layout === "veracare") return <Veracare />;
 
   const Brand = item.layout ? BRAND_LAYOUTS[item.layout] : undefined;
   if (Brand) {
