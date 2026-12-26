@@ -10,7 +10,7 @@ export type Item = {
   slug: string;
   title: string;
   summary: string;
-  date?: string; // "2026-11" or "2026-11-24"
+  date?: string; // "2026-11" or "2026-11-24"; only sorts the cards, never shown
   kind?: string; // e.g. "Channel", "Video", "Photography", "Design"
   role?: string;
   tags?: string[];
@@ -47,11 +47,4 @@ function read(section: string, slug: string): Item | null {
   if (!fs.existsSync(file)) return null;
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   return { section, slug, title: data.title ?? slug, summary: data.summary ?? "", ...data, date: data.date ? String(data.date) : undefined, body: content } as Item;
-}
-
-export function formatDate(d?: string) {
-  if (!d) return "";
-  const [y, m] = d.split("-");
-  if (!m) return y;
-  return new Date(Number(y), Number(m) - 1, 1).toLocaleString("en", { month: "short", year: "numeric" });
 }
