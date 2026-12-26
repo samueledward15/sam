@@ -16,7 +16,7 @@ One file per item: `content/<section>/<slug>.mdx` (section = engineering, conten
 title: Z-Youtubian
 summary: One or two sentences for the card.
 kind: Channel            # Video, Photography, Design, App, Article…
-date: 2026-11            # optional
+date: 2026-11            # optional, only sorts the cards (never shown)
 role: Creator, editor    # optional
 tags: [YouTube, Editing] # optional, shown as Tools
 youtube: VIDEO_ID        # optional, embedded at the top + used as the card thumbnail

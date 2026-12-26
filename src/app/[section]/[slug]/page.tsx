@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { sections, getSection } from "@/content/sections";
-import { getItems, getItem, formatDate } from "@/lib/content";
+import { getItems, getItem } from "@/lib/content";
 import { SectionShell } from "@/components/SectionShell";
 import { mdxComponents, YouTube } from "@/components/mdx";
 import { Header } from "@/components/Header";
@@ -11,6 +11,8 @@ import { ZYoutubianPage } from "@/components/brands/ZYoutubian";
 import { SirajPage } from "@/components/brands/Siraj";
 import { ComntPage } from "@/components/brands/Comnt";
 import { AiAtWork } from "@/components/AiAtWork";
+import { AppCase } from "@/components/AppCase";
+import { apps } from "@/content/apps";
 
 const BRAND_LAYOUTS: Record<string, () => Promise<React.ReactElement>> = { "z-youtubian": ZYoutubianPage, siraj: SirajPage, comnt: ComntPage };
 
@@ -32,6 +34,7 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
   if (!s || !item) notFound();
 
   if (item.layout === "ai-at-work") return <AiAtWork />;
+  if (item.layout === "app" && apps[slug]) return <AppCase slug={slug} app={apps[slug]} />;
 
   const Brand = item.layout ? BRAND_LAYOUTS[item.layout] : undefined;
   if (Brand) {
@@ -46,7 +49,6 @@ export default async function ItemPage({ params }: PageProps<"/[section]/[slug]"
 
   const specs = [
     ["Type", item.kind],
-    ["Date", formatDate(item.date)],
     ["Role", item.role],
     ["Tools", item.tags?.join(" · ")],
   ].filter(([, v]) => v) as [string, string][];
