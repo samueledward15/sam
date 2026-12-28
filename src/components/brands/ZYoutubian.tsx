@@ -11,7 +11,8 @@ const body = Readex_Pro({ subsets: ["arabic", "latin"], weight: ["400", "500", "
 const punch = Lalezar({ subsets: ["arabic", "latin"], weight: "400", variable: "--zy-punch" });
 
 const CHANNEL = "https://www.youtube.com/@z-youtubian";
-const GUIDE = "https://youtubian.samueledward.com"; // the brand tour and guide, repo: youtubian
+const SITE = "https://z-youtubian.samueledward.com"; // the picks site, repo: youtubian
+const GUIDE = `${SITE}/brand`; // the brand tour and guide, same repo
 const CHANNEL_ID = "UCnVt7X6c9jIvbGABnYbLgfA";
 const SOCIALS = {
   youtube: CHANNEL,
@@ -27,14 +28,14 @@ const FALLBACK: Video[] = [
   { id: "oHQGHtLecO8", title: "كورس محو الامية المالية اونلاين - المحاضرة الثامنة | الاستثمار ١", published: "2026-10-05" },
 ];
 
-const FORMATS = [
-  { ar: "فيديو", en: "Video", line: "فيديو واحد يغيّر نظرتك لموضوع" },
-  { ar: "قناة في دقيقة", en: "Shorts", line: "ترشيحة واحدة في كل شورت" },
-  { ar: "بلايليست", en: "Playlists", line: "كورسات ببلاش مستخبية قدام عينك" },
-  { ar: "قنوات", en: "Channels", line: "أحسن ٥ قنوات في كل موضوع" },
+// The four rooms of the picks site.
+const ROOMS = [
+  { ar: "القنوات", en: "Channels", line: "حائط ستيكرات: دوس على أي قناة تعرف بتاعة مين", href: "/channels" },
+  { ar: "الفيديوهات", en: "Videos", line: "سينما: قول معاك وقت قد إيه وهيشتغل الفيلم", href: "/videos" },
+  { ar: "الكورسات", en: "Courses", line: "رف كورسات كاملة ببلاش", href: "/playlists" },
+  { ar: "لوحة القضية", en: "Case board", line: "كل المواضيع متربطة ببعض بخيط أحمر", href: "/map" },
 ];
 
-const ar = (n: number) => n.toLocaleString("ar-EG");
 const date = (d: string) => new Date(d).toLocaleDateString("ar-EG", { day: "numeric", month: "long", year: "numeric" });
 
 const outline = "#2E0E07";
@@ -60,7 +61,10 @@ export async function ZYoutubianPage() {
             </p>
             <p dir="ltr" lang="en" className="zy-display text-left text-[17px] font-semibold text-[#5A3829] md:text-right">Youtubian, not YouTuber — I dig through YouTube so you don&apos;t have to.</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <a href={`${CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#E30E0E] px-6 text-[18px] font-extrabold text-white transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
+              <a href={SITE} className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#E30E0E] px-6 text-[18px] font-extrabold text-white transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
+                ادخل الموقع ←
+              </a>
+              <a href={`${CHANNEL}?sub_confirmation=1`} target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07] transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
                 اشترك في القناة
               </a>
               <a href="https://forms.gle/tjXNGU5RRNHiiT1t6" target="_blank" rel="noopener noreferrer" className="zy-display inline-flex h-12 items-center rounded-full border-[3px] bg-[#FFF6EC] px-6 text-[18px] font-extrabold text-[#2E0E07] transition-transform hover:-translate-y-0.5" style={{ borderColor: outline, boxShadow: sticker }}>
@@ -77,6 +81,31 @@ export async function ZYoutubianPage() {
         </div>
       </section>
 
+      {/* THE SITE: four rooms, one click away */}
+      <section className="bg-[#FFF6EC] px-5 pb-4 pt-14 md:px-16">
+        <div className="mx-auto max-w-[1200px]">
+          <h2 className="zy-display text-[34px] font-extrabold text-[#2E0E07]">كل الترشيحات في مكان واحد</h2>
+          <p className="zy-body mb-7 mt-1 text-[17px] leading-relaxed text-[#5A3829]">أحسن اللي لقيته على يوتيوب، ومع كل ترشيح يناسب مين وليه. ادخل من أي باب.</p>
+          <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+            <a href={`${SITE}/map`} className="group block overflow-hidden rounded-[22px] border-[4px] transition-transform hover:-translate-y-1" style={{ borderColor: outline, boxShadow: `0 9px 0 ${outline}` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brands/z-youtubian/site.webp" alt="لوحة القضية على موقع اليوتيوبي: مواضيع على ورق كرافت مربوطة بخيط أحمر" loading="lazy" width={1280} height={720} className="block h-full w-full object-cover object-top" />
+            </a>
+            <ul className="grid grid-cols-2 gap-4">
+              {ROOMS.map((r) => (
+                <li key={r.en}>
+                  <a href={`${SITE}${r.href}`} className="flex h-full flex-col rounded-[18px] border-[3px] bg-white p-4 transition-transform hover:-translate-y-1 md:p-5" style={{ borderColor: outline, boxShadow: sticker }}>
+                    <span className="zy-display block text-[23px] font-extrabold leading-tight text-[#E30E0E]">{r.ar}</span>
+                    <span className="zy-body mt-1 block text-[15px] leading-relaxed text-[#2E0E07]">{r.line}</span>
+                    <span dir="ltr" lang="en" className="zy-body mt-auto block pt-2 text-right text-[13px] font-medium text-[#5A3829]">{r.en}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
       {/* THE TOUR: 12 scenes with the detective, live from the brand site */}
       <section id="tour" className="scroll-mt-4 bg-[#FFF6EC] px-4 py-14 md:px-16">
         <div className="mx-auto max-w-[1200px]">
@@ -89,24 +118,6 @@ export async function ZYoutubianPage() {
             <a href={GUIDE} target="_blank" rel="noopener noreferrer" className="zy-display text-[18px] font-extrabold text-[#C20A0F] underline underline-offset-4">افتحها ملء الشاشة ←</a>
           </div>
           <iframe src={`${GUIDE}/?embed=1`} title="جولة هوية اليوتيوبي · Z-Youtubian tour" loading="lazy" allow="autoplay; clipboard-write; fullscreen" className="zy-tour block w-full rounded-[28px] border-[4px] bg-[#FFF6EC]" style={{ borderColor: outline, boxShadow: `0 9px 0 ${outline}` }} />
-        </div>
-      </section>
-
-      {/* WHAT WE RECOMMEND */}
-      <section className="bg-[#FFF6EC] px-5 py-14 md:px-16">
-        <div className="mx-auto max-w-[1200px]">
-          <h2 className="zy-display mb-2 text-[34px] font-extrabold text-[#2E0E07]">بنرشّحلك إيه؟</h2>
-          <p className="zy-body mb-8 text-[17px] text-[#5A3829]">كل ترشيحة قضية: لقيناها، فحصناها، وبنقولك ليه تستاهل.</p>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {FORMATS.map((f, i) => (
-              <li key={f.en} className="rounded-[18px] border-[3px] bg-white p-5" style={{ borderColor: outline, boxShadow: sticker }}>
-                <span className="zy-body inline-block rounded-full bg-[#B67D52] px-3 py-1 text-[13px] font-bold text-[#2E0E07]">قضية {ar(i + 1)}</span>
-                <p className="zy-display mt-3 text-[24px] font-extrabold text-[#E30E0E]">{f.ar}</p>
-                <p className="zy-body mt-1 text-[16px] text-[#2E0E07]">{f.line}</p>
-                <p dir="ltr" lang="en" className="zy-body mt-3 text-right text-[13px] font-medium text-[#5A3829]">{f.en}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -171,6 +182,7 @@ export async function ZYoutubianPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             {[
+              { label: "الموقع", url: SITE },
               { label: "يوتيوب", url: CHANNEL },
               { label: "اطلب ترشيح", url: "https://forms.gle/tjXNGU5RRNHiiT1t6" },
               { label: "كورس محو الأمية المالية", url: "/finance/financial-literacy-course" },

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { Desk } from "./Desk";
 import { COPY, HeroText, stopsFor, type Lang, type Stop } from "./DeskTour";
+import { ZButton } from "./ZDoor";
 import { PIECES } from "@/content/pieces";
 import { sections } from "@/content/sections";
 
@@ -55,7 +56,7 @@ export function MobileDesk({ counts, lang, morph }: { counts: Record<string, num
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section className="flex flex-col gap-6 px-5 pt-[124px]">
+      <section className="flex flex-col gap-6 px-5 pt-[146px]">
         <HeroText lang={lang} />
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => deck.current?.scrollIntoView({ behavior, block: "start" })} className="inline-flex h-[52px] items-center rounded-full bg-ink px-6 font-bold text-white">
@@ -102,7 +103,8 @@ export function MobileDesk({ counts, lang, morph }: { counts: Record<string, num
                   </p>
                   <h3 className={ar ? "text-[30px] font-extrabold leading-[1.25]" : "font-display text-[32px] font-extrabold leading-[1] tracking-[-1px]"}>{s.title}</h3>
                   <p className={`line-clamp-4 text-ink-soft ${ar ? "text-[16px] leading-[1.8]" : "text-[16px] leading-[1.5]"}`}>{s.line}</p>
-                  <Link href={s.href} className="mt-auto inline-flex h-[50px] items-center justify-center rounded-full bg-ink px-6 font-bold text-white">
+                  {s.extra && <ZButton href={s.extra.href} label={s.extra.label} className="mt-auto justify-center" />}
+                  <Link href={s.href} className={`${s.extra ? "mt-1" : "mt-auto"} inline-flex h-[50px] items-center justify-center rounded-full bg-ink px-6 font-bold text-white`}>
                     {s.cta} {ar ? "←" : "→"}
                   </Link>
                 </div>

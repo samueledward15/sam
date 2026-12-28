@@ -9,13 +9,14 @@ import { Desk, SH, SW, focusOf } from "./Desk";
 import { Headline } from "./Headline";
 import { sections } from "@/content/sections";
 import { MobileDesk } from "./MobileDesk";
+import { ZButton, Z_SITE } from "./ZDoor";
 
 // The desk tour: the page scrolls, the desk stays, and a camera moves from object to object.
 // Stop 0 is the hero, then one stop per object, then the whole desk again with the call to action.
 
 export type Stop =
   | { kind: "hero" }
-  | { kind: "piece"; piece: string; href: string; part: string; object: string; title: string; line: string; cta: string; slug?: string }
+  | { kind: "piece"; piece: string; href: string; part: string; object: string; title: string; line: string; cta: string; slug?: string; extra?: { href: string; label: string } }
   | { kind: "outro" };
 
 const SECTION_ORDER: [string, string][] = [
@@ -58,7 +59,7 @@ export function stopsFor(lang: Lang): Stop[] {
     ...SECTION_ORDER.map(([piece, slug]): Stop => {
       const s = sections.find((x) => x.slug === slug)!;
       const t = lang === "ar" ? s.ar : s;
-      return { kind: "piece", piece, slug, href: `/${slug}`, part: s.part, object: t.object, title: t.title, line: t.blurb, cta: c.open(t.title) };
+      return { kind: "piece", piece, slug, href: `/${slug}`, part: s.part, object: t.object, title: t.title, line: t.blurb, cta: c.open(t.title), extra: slug === "content" ? { href: Z_SITE, label: lang === "ar" ? "موقع اليوتيوبي" : "Z-Youtubian site" } : undefined };
     }),
     { kind: "outro" },
   ];
@@ -151,6 +152,7 @@ function Panel({ stop, count, wide, lang, still, step }: { stop: Extract<Stop, {
         <Link href={stop.href} aria-label={stop.cta} className="inline-flex h-[50px] min-w-0 items-center rounded-full bg-ink px-6 font-bold text-white transition-colors hover:bg-denim">
           <span className="truncate">{wide ? stop.cta : ar ? "افتح" : "Open"} {ar ? "←" : "→"}</span>
         </Link>
+        {stop.extra && <ZButton href={stop.extra.href} label={stop.extra.label} />}
         {!wide && (
           <span className="ms-auto flex gap-2">
             <button type="button" onClick={step.prev} disabled={!step.prev} aria-label={c.prev} className={arrow}>{ar ? "→" : "←"}</button>
