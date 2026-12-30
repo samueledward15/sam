@@ -56,7 +56,7 @@ export function MobileDesk({ counts, lang, morph }: { counts: Record<string, num
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section className="flex flex-col gap-6 px-5 pt-[146px]">
+      <section className="flex flex-col gap-6 px-5 pt-[124px]">
         <HeroText lang={lang} />
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={() => deck.current?.scrollIntoView({ behavior, block: "start" })} className="inline-flex h-[52px] items-center rounded-full bg-ink px-6 font-bold text-white">
